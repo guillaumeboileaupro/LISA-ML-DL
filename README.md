@@ -10,7 +10,7 @@ Reproducible datasets, framework-specific models, evaluation metrics, trained-mo
 
 An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent A/E/T averaged periodograms. The targets are log10 multipliers of the normalized optical and acceleration power levels.
 
-A second executable experiment learns four noise and phase-transition parameters from synthetic mixed A/E/T spectra. It compares a joint empirical leaf-distribution forest and a two-hidden-layer neural point regressor, including an independently generated foreground-shift scenario.
+A second executable experiment learns four noise and phase-transition parameters from synthetic mixed A/E/T spectra. It compares a joint empirical leaf-distribution forest, a two-hidden-layer point regressor and a bounded autoregressive neural histogram density, including an independently generated foreground-shift scenario.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.sgwb_learning --seed 2026

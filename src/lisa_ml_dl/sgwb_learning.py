@@ -29,6 +29,10 @@ from lisa_noise.spectral import NormalizedNoiseLevels
 from lisa_tdi.equal_arm_noise import symmetric_noise_psd
 from lisa_tdi.response_reference import foreground_study_2021_response
 
+from lisa_ml_dl.conditional_density import SGWBConditionalDensity
+
+LOWER = (-0.4,-0.4,-11.,-3.5)
+UPPER = (0.4,0.4,-8.,-2.5)
 PARAMETERS = ("position_log10_multiplier", "acceleration_log10_multiplier",
               "log10_omega_peak", "log10_peak_hz")
 
@@ -74,7 +78,7 @@ def simulation(count: int, stream: np.random.SeedSequence, averages: int = 128,
         +power_law_omega(float(freq),25,2e-9,2/3) for freq in f
     ])
     rng = np.random.default_rng(stream)
-    targets = rng.uniform([-0.4,-0.4,-11.,-3.5],[0.4,0.4,-8.,-2.5],(count,4))
+    targets = rng.uniform(LOWER,UPPER,(count,4))
     exact = np.einsum("ni,ifc->nfc",10**targets[:,:2],basis)
     omega_pt = np.array([[phase_transition_omega(float(freq),10**theta[3],
                          10**theta[2],0.4,1.0) for freq in f] for theta in targets])
@@ -145,11 +149,13 @@ def evaluate(seed: int = 2026, counts: tuple[int,int,int] = (768,128,128),
     for warning in caught:
         if not issubclass(warning.category,ConvergenceWarning):
             warnings.warn(str(warning.message),warning.category,stacklevel=2)
+    density = SGWBConditionalDensity(LOWER,UPPER,seed).fit(train.inputs,train.targets)
     rng = np.random.default_rng(streams[4])
-    result = {"mlp_converged":converged,"cases":{}}
+    result = {"mlp_converged":converged,"density_converged":density.converged,"cases":{}}
     for name,data in (("validation",validation),("test",test),("foreground_shift",shifted)):
         empirical = forest.draw(data.inputs,draws,rng)
         neural = mlp.predict(data.inputs)
+        density_samples = density.draw(data.inputs,draws,rng)
         case = {}
         for j,key in enumerate(PARAMETERS):
             target = data.targets[:,j]
@@ -157,7 +163,14 @@ def evaluate(seed: int = 2026, counts: tuple[int,int,int] = (768,128,128),
             low,high = np.quantile(samples,[0.05,0.95],axis=1)
             ranks = [draw_rank(float(truth),row) for truth,row in zip(target,samples)]
             discrete = [r.randomized_rank(int(rng.integers(r.equal+1))) for r in ranks]
-            case[key] = {"forest":vars(regression_metrics(target,samples.mean(axis=1))),
+            ds = density_samples[:,:,j]
+            dlo,dhi = np.quantile(ds,[0.05,0.95],axis=1)
+            dranks = [draw_rank(float(truth),row) for truth,row in zip(target,ds)]
+            discrete_density = [r.randomized_rank(int(rng.integers(r.equal+1))) for r in dranks]
+            case[key] = {"density":vars(regression_metrics(target,ds.mean(axis=1))),
+                         "density_90_coverage":interval_coverage(target,dlo,dhi).fraction,
+                         "density_rank_mean":float(np.mean(discrete_density)),
+                         "forest":vars(regression_metrics(target,samples.mean(axis=1))),
                          "forest_90_coverage":interval_coverage(target,low,high).fraction,
                          "forest_rank_mean":float(np.mean(discrete)),
                          "mlp":vars(regression_metrics(target,neural[:,j]))}

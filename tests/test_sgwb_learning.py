@@ -35,3 +35,6 @@ class SGWBLearningTests(unittest.TestCase):
                 self.assertEqual(row["forest"]["count"],24)
                 self.assertTrue(np.isfinite(row["mlp"]["rmse"]))
                 self.assertTrue(0<=row["forest_90_coverage"]<=1)
+                self.assertEqual(row["density"]["count"],24)
+                self.assertTrue(np.isfinite(row["density"]["rmse"]))
+                self.assertTrue(0<=row["density_90_coverage"]<=1)

@@ -46,13 +46,13 @@ The phase-transition benchmark uses the published phenomenological shape, a name
 
 Seed 2026, 768 independent training realizations, 128 validation realizations and 128 held-out test realizations. A separate 128-realization foreground-shift set scales the foreground by 1.2. NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, Linux CPU, one BLAS/OpenMP thread. Test RMSE and empirical 90% interval coverage:
 
-| Parameter | Forest RMSE (dex) | MLP RMSE (dex) | Forest 90% coverage |
-| --- | ---: | ---: | ---: |
-| Optical power multiplier | 0.1015 | 0.0119 | 0.938 |
-| Acceleration power multiplier | 0.0578 | 0.0158 | 1.000 |
-| Phase-transition peak Omega | 0.3307 | 0.3078 | 0.914 |
-| Phase-transition peak frequency | 0.2292 | 0.2212 | 0.898 |
+| Parameter | Forest RMSE (dex) | MLP point RMSE (dex) | Neural density RMSE (dex) | Forest 90% coverage | Neural density 90% coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Optical power multiplier | 0.1000 | 0.0119 | 0.0186 | 0.938 | 0.977 |
+| Acceleration power multiplier | 0.0585 | 0.0158 | 0.0247 | 1.000 | 0.930 |
+| Phase-transition peak Omega | 0.3312 | 0.3078 | 0.2945 | 0.922 | 0.898 |
+| Phase-transition peak frequency | 0.2309 | 0.2212 | 0.2029 | 0.883 | 0.844 |
 
-The MLP reached its iteration limit. The forest intervals are empirical predictions; 100% observed coverage for acceleration at the nominal 90% level is evidence of overcoverage on this sample, not successful calibration. The synthetic model has limited identifiability for peak amplitude/frequency. No joint neural density estimator, calibrated reference posterior comparison, or physical detector qualification is claimed. The command also reports separate foreground-shift metrics.
+The bounded autoregressive histogram density uses four two-hidden-layer categorical models trained in parameter order, conditioning on previous parameter bins; it samples uniformly within predicted bins. Feature normalization and all learned parameters are fitted on training realizations only. Its joint distribution is a finite-resolution approximation, not a continuous likelihood or an exact Bayesian posterior. The four density classifiers and the MLP point regressor reached their iteration limits in this run. The neural density undercovers peak frequency (84.4% at nominal 90%); the forest overcovers acceleration (100%). None of these estimates establishes calibration. The command separately reports a foreground-shift scenario, with peak-frequency neural-density coverage of 88.3% and peak-amplitude coverage of 85.9%. No validated reference posterior comparison, joint calibration, or detector qualification is claimed.
 
 References: [phase transitions](https://doi.org/10.1088/1475-7516/2023/02/056), [modulated Galactic foreground](https://doi.org/10.1093/mnras/stab2575), [cosmic strings](https://doi.org/10.1103/PhysRevD.105.023510) for a future model extension. The benchmark is a new controlled simulation, not a reproduction of these papers' numerical conclusions.
