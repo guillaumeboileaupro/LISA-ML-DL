@@ -24,3 +24,18 @@ The scientific requirements and interface design are defined. Model implementati
 - LML-10: Provide data provenance, documented configurations, model cards, validation results, CLI and notebooks.
 
 Scientific results and performance targets are not established by documentation or contract tests alone.
+
+## Executed scikit-learn experiment
+
+An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent A/E/T averaged periodograms. The targets are log10 multipliers of the normalized optical and acceleration power levels.
+
+Seed 2026; 512 training, 128 validation and 128 held-out test realizations, generated with separate spawned random streams. Scaling is fitted on training inputs only. NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, Linux CPU, one BLAS/OpenMP thread. Test RMSE from the reference run:
+
+| Model | Optical log10 power RMSE | Acceleration log10 power RMSE |
+| --- | ---: | ---: |
+| Ridge | 0.010798 | 0.010511 |
+| MLP | 0.010162 | 0.009888 |
+
+The optimizer reached its iteration limit in the MLP run; output reports the convergence warning. The measurements are specific to this generated dataset and seed, not proof of neural-model superiority. Automated tests train both models on smaller independent realizations and check finite errors.
+
+No astrophysical foreground, moving-arm instrument, nonstationarity or full detector simulation; not a reproduction of the Fisher/MCMC results or sensitivity claims in the cited paper. No uncertainty calibration, distribution-shift validation, GPU benchmark, real-data qualification or independent PyTorch/JAX/TensorFlow models yet.

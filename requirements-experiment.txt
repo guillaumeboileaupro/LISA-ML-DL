@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+gw-ml-dl @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@b84e8de5be19a0f0a6e38bfd3818def466548abc
+lisa-noise @ git+https://github.com/guillaumeboileaupro/LISA-Noise.git@524163417015da939be0cc6c3cf68a2ae54c2f44
+lisa-tdi @ git+https://github.com/guillaumeboileaupro/LISA-TDI.git@f02b09013583df4070a49776e456f56002eda6e0

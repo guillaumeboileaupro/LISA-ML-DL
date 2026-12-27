@@ -38,6 +38,7 @@ Own LISA-specific learning experiments, with shared data contracts and evaluatio
 
 ```bash
 python3 scripts/check_specification.py
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 See [requirements](SPECIFICATIONS.md), [architecture](ARCHITECTURE.md) and [validation](docs/VALIDATION.md).

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lisa-ml-dl"
+version = "0.1.0.dev0"
+description = "LISA noise and gravitational-wave learning experiments."
+requires-python = ">=3.11"
+license = {text = "GPL-3.0-only"}
+
+[project.optional-dependencies]
+sklearn = ["numpy>=2.3,<3", "scikit-learn>=1.8,<1.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

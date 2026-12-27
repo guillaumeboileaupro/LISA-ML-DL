@@ -22,3 +22,7 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - [ ] **LML-06.1 - Study EMRI resolution and subtraction**: Evaluate overlapping-source detection, estimated waveform residuals, PSD/CSD closure and uncertainty. Keep detection and resolution distinct in labels.
 - [ ] **LML-07.1 - Develop directional and map-learning experiments**: Test harmonic or pixel-domain recovery for known anisotropy, masks and resolution changes; report leakage and transfer across simulated conditions.
 - [ ] **LML-08.1 - Benchmark inference across model families**: Train independently implemented PyTorch, JAX, TensorFlow and scikit-learn models where scientifically appropriate, using identical split manifests and metrics; report negative results and resource cost.
+
+## Current implementation evidence
+
+- LML-02.1: An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent A/E/T averaged periodograms. The targets are log10 multipliers of the normalized optical and acceleration power levels. See [validation](docs/VALIDATION.md). Physical qualification, predictive calibration and independent framework comparisons remain open.

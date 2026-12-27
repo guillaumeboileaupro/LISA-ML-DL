@@ -8,7 +8,7 @@ Reproducible datasets, framework-specific models, evaluation metrics, trained-mo
 
 ## Development status
 
-The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent A/E/T averaged periodograms. The targets are log10 multipliers of the normalized optical and acceleration power levels.
 
 ## Technology
 
@@ -34,7 +34,10 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 ## Development
 
 ```bash
-python3 scripts/check_specification.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-experiment.txt -e .
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.noise_learning --seed 2026
 ```
 
 - [Requirements](SPECIFICATIONS.md)
