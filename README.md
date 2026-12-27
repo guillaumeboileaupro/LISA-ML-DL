@@ -1,2 +1,49 @@
 # LISA-ML-DL
-Machine learning and deep learning for LISA noise, TDI, sources and stochastic backgrounds.
+
+Public machine learning and deep learning experiments for LISA gravitational-wave science.
+
+## Scope
+
+Reproducible datasets, framework-specific models, evaluation metrics, trained-model artifacts with provenance, uncertainty diagnostics and comparative experiments.
+
+## Development status
+
+The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
+
+## Technology
+
+Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapters; optional native kernels. Linux is the target platform. Releases are distributed through GitHub Releases and applicable Python and Conda package channels.
+
+## Dependencies
+
+| Repository | Integration role |
+| --- | --- |
+| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Planned required integration dependency |
+| [GW-ML-DL](https://github.com/guillaumeboileaupro/GW-ML-DL) | Planned required integration dependency |
+| [LISA-Noise](https://github.com/guillaumeboileaupro/LISA-Noise) | Planned required integration dependency |
+| [LISA-TDI](https://github.com/guillaumeboileaupro/LISA-TDI) | Planned required integration dependency |
+| [LISA-Source](https://github.com/guillaumeboileaupro/LISA-Source) | Planned required integration dependency |
+| [LISA-Cosmology](https://github.com/guillaumeboileaupro/LISA-Cosmology) | Planned required integration dependency |
+| [DWDs](https://github.com/guillaumeboileaupro/DWDs) | Optional adapter or integration |
+| [EMRIs](https://github.com/guillaumeboileaupro/EMRIs) | Optional adapter or integration |
+| [CATpyLISA](https://github.com/guillaumeboileaupro/CATpyLISA) | Optional adapter or integration |
+| [GW-Compute](https://github.com/guillaumeboileaupro/GW-Compute) | Optional adapter or integration |
+| [GW-Rust](https://github.com/guillaumeboileaupro/GW-Rust) | Optional adapter or integration |
+| [GW-CPP](https://github.com/guillaumeboileaupro/GW-CPP) | Optional adapter or integration |
+
+## Development
+
+```bash
+python3 scripts/check_specification.py
+```
+
+- [Requirements](SPECIFICATIONS.md)
+- [Architecture](ARCHITECTURE.md)
+- [Development plan](DEV_PLAN.md)
+- [Tasks](TODO.md)
+- [Validation](docs/VALIDATION.md)
+- [User workflows](docs/USER_EXPERIENCE.md)
+
+## Licence
+
+GPL-3.0-only. See [LICENSE](LICENSE).

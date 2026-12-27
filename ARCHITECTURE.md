@@ -1,0 +1,58 @@
+# LISA-ML-DL - Architecture
+
+## Responsibilities
+
+Public machine learning and deep learning experiments for LISA gravitational-wave science.
+
+Reproducible datasets, framework-specific models, evaluation metrics, trained-model artifacts with provenance, uncertainty diagnostics and comparative experiments.
+
+## Component boundary
+
+The implementation owns domain interfaces and scientific validation. Data formats may vary by workload but shared schema versions, units, axes and provenance remain explicit. Native implementations use stable data interfaces and are independently validated. Release dependencies are versioned only when compatible artifacts exist; the initial integration contracts do not imply that dependencies have already been released.
+
+## Dependencies
+
+| Repository | Integration role |
+| --- | --- |
+| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Planned required integration dependency |
+| [GW-ML-DL](https://github.com/guillaumeboileaupro/GW-ML-DL) | Planned required integration dependency |
+| [LISA-Noise](https://github.com/guillaumeboileaupro/LISA-Noise) | Planned required integration dependency |
+| [LISA-TDI](https://github.com/guillaumeboileaupro/LISA-TDI) | Planned required integration dependency |
+| [LISA-Source](https://github.com/guillaumeboileaupro/LISA-Source) | Planned required integration dependency |
+| [LISA-Cosmology](https://github.com/guillaumeboileaupro/LISA-Cosmology) | Planned required integration dependency |
+| [DWDs](https://github.com/guillaumeboileaupro/DWDs) | Optional adapter or integration |
+| [EMRIs](https://github.com/guillaumeboileaupro/EMRIs) | Optional adapter or integration |
+| [CATpyLISA](https://github.com/guillaumeboileaupro/CATpyLISA) | Optional adapter or integration |
+| [GW-Compute](https://github.com/guillaumeboileaupro/GW-Compute) | Optional adapter or integration |
+| [GW-Rust](https://github.com/guillaumeboileaupro/GW-Rust) | Optional adapter or integration |
+| [GW-CPP](https://github.com/guillaumeboileaupro/GW-CPP) | Optional adapter or integration |
+
+```mermaid
+flowchart TD
+  USER[User workflow] --> API[Public interface]
+  API --> IMPL[LISA-ML-DL implementation]
+  IMPL --> OUT[LISA-ML-DL results and diagnostics]
+  IMPL --> DEP0[GW-Core]
+  IMPL --> DEP1[GW-ML-DL]
+  IMPL --> DEP2[LISA-Noise]
+  IMPL --> DEP3[LISA-TDI]
+  IMPL --> DEP4[LISA-Source]
+  IMPL --> DEP5[LISA-Cosmology]
+  IMPL -. optional .-> OPT0[DWDs]
+  IMPL -. optional .-> OPT1[EMRIs]
+  IMPL -. optional .-> OPT2[CATpyLISA]
+  IMPL -. optional .-> OPT3[GW-Compute]
+  IMPL -. optional .-> OPT4[GW-Rust]
+  IMPL -. optional .-> OPT5[GW-CPP]
+```
+
+## Execution
+
+Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapters; optional native kernels. CPU execution is the reference path when applicable. Accelerator and distributed execution are tested independently when implemented. Lightweight fixtures support independent development and avoid unnecessary runtime coupling.
+
+## Versioning
+
+- Independent semantic-versioned releases.
+- Version constraints and schema compatibility tests before adding runtime dependencies.
+- Native bindings are optional until their platform builds and numerical checks pass.
+- No circular dependency between implementation packages.

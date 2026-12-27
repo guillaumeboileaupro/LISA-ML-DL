@@ -1,0 +1,12 @@
+# LISA-ML-DL - Backlog
+
+- [ ] **LML-01 - Define LISA simulation and dataset interfaces**: Build versioned data manifests for noise, TDI, source and background simulations. Separate independent realizations and source groups across training, validation and test subsets.
+- [ ] **LML-02 - Learn instrumental noise parameters and spectra**: Investigate regression, neural estimators and uncertainty calibration from simulated noise and TDI data.
+- [ ] **LML-03 - Learn TDI channel representations**: Study time-series and frequency-domain representations, channel combinations, reconstruction and robustness to changing delays and noise.
+- [ ] **LML-04 - Detect and characterize astrophysical sources**: Evaluate detection and probabilistic parameter inference on documented injection scenarios, including source populations where qualified.
+- [ ] **LML-05 - Separate stochastic-background components**: Investigate learned separation of instrument noise, astrophysical foregrounds and cosmological backgrounds; evaluate spectral recovery and identifiability.
+- [ ] **LML-06 - Develop EMRI learning experiments**: Investigate detection, parameter inference and unresolved-signal robustness on independently generated waveform and population scenarios.
+- [ ] **LML-07 - Investigate directional and anisotropic observations**: Explore data-driven recovery of directional response and background structure using compatible documented sky and spectrum contracts.
+- [ ] **LML-08 - Evaluate ML/DL framework implementations**: Develop framework-specific models and compare common metrics without assuming interchangeable architectures or identical optimization behavior.
+- [ ] **LML-09 - Qualify computational performance**: Measure peak memory, data movement, training/inference throughput and numerical agreement on CPU, CUDA, ROCm and available HPC resources.
+- [ ] **LML-10 - Release reproducible scientific experiments**: Provide data provenance, documented configurations, model cards, validation results, CLI and notebooks.
