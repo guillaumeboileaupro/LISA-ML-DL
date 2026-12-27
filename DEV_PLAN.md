@@ -86,3 +86,21 @@ Provide data provenance, documented configurations, model cards, validation resu
 2. Implement the domain-specific functionality and compare against documented references.
 3. Integrate compatible dependency releases with contract tests.
 4. Qualify Linux distribution artifacts and document limitations.
+
+## Implementation sequence and acceptance
+
+Own LISA-specific learning experiments, with shared data contracts and evaluation metrics in GW-ML-DL. Keep physical simulations independently usable and framework implementations separate.
+
+Start with contracts and independently runnable synthetic fixtures. Implement model families in isolation; integrate only compatible interfaces. Run scientific reference comparisons separately from software checks.
+
+| Checkpoint | Parent | Work | Acceptance evidence |
+| --- | --- | --- | --- |
+| LML-02.1 | LML-02 | Estimate instrumental noise and correlations | Compare regression and learned spectral/covariance models on controlled independent realizations. Measure spectral error, parameter recovery, calibration and covariance validity. |
+| LML-03.1 | LML-03 | Learn TDI representations | Compare time-series, spectral and multi-channel architectures under variable delay and sampling. Measure reconstruction error and robustness to missing/corrupted channels. |
+| LML-04.1 | LML-04 | Detect and characterize DWD and compact-binary signals | Define matched train/test injections on independently generated populations. Evaluate false alarms, detection efficiency, parameter bias and calibrated uncertainty. |
+| LML-05.1 | LML-05 | Compare astrophysical and cosmological SGWB separation models | Evaluate ML and DL estimators on joint component injections with varying foreground/noise assumptions; compare common likelihood-compatible inputs and calibrated reference artifacts. |
+| LML-06.1 | LML-06 | Study EMRI resolution and subtraction | Evaluate overlapping-source detection, estimated waveform residuals, PSD/CSD closure and uncertainty. Keep detection and resolution distinct in labels. |
+| LML-07.1 | LML-07 | Develop directional and map-learning experiments | Test harmonic or pixel-domain recovery for known anisotropy, masks and resolution changes; report leakage and transfer across simulated conditions. |
+| LML-08.1 | LML-08 | Benchmark inference across model families | Train independently implemented PyTorch, JAX, TensorFlow and scikit-learn models where scientifically appropriate, using identical split manifests and metrics; report negative results and resource cost. |
+
+Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.

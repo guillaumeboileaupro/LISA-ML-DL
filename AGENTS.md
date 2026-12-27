@@ -4,6 +4,10 @@
 
 Public machine learning and deep learning experiments for LISA gravitational-wave science.
 
+## Ownership and interface boundaries
+
+Own LISA-specific learning experiments, with shared data contracts and evaluation metrics in GW-ML-DL. Keep physical simulations independently usable and framework implementations separate.
+
 ## Working on this repository
 
 - Keep domain responsibilities and interface contracts explicit.
@@ -12,6 +16,23 @@ Public machine learning and deep learning experiments for LISA gravitational-wav
 - For numerical changes, record reference comparisons and tolerances.
 - For optimization changes, compare elapsed time, peak memory and numerical agreement.
 - Keep dependency releases and contracts compatible with their documented versions.
+
+## Development sequence
+
+1. Select a task and checkpoint in [TODO.md](TODO.md); read its acceptance criteria in [DEV_PLAN.md](DEV_PLAN.md).
+2. Define input/output contracts, units, supported domain, failure states and the smallest independent fixture before implementing behavior.
+3. Keep optional backends independently installable. Compare scientifically meaningful outputs using an independently justified tolerance; record runtime and peak memory for performance changes.
+4. Extend tests for normal, boundary and invalid cases. Distinguish contract fixtures from physical reference results. Update the matching task only when evidence exists.
+
+## Domain priorities
+
+- LML-02.1: Estimate instrumental noise and correlations.
+- LML-03.1: Learn TDI representations.
+- LML-04.1: Detect and characterize DWD and compact-binary signals.
+- LML-05.1: Compare astrophysical and cosmological SGWB separation models.
+- LML-06.1: Study EMRI resolution and subtraction.
+- LML-07.1: Develop directional and map-learning experiments.
+- LML-08.1: Benchmark inference across model families.
 
 ## Checks
 

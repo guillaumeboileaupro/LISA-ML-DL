@@ -10,3 +10,15 @@
 - [ ] **LML-08 - Evaluate ML/DL framework implementations**: Develop framework-specific models and compare common metrics without assuming interchangeable architectures or identical optimization behavior.
 - [ ] **LML-09 - Qualify computational performance**: Measure peak memory, data movement, training/inference throughput and numerical agreement on CPU, CUDA, ROCm and available HPC resources.
 - [ ] **LML-10 - Release reproducible scientific experiments**: Provide data provenance, documented configurations, model cards, validation results, CLI and notebooks.
+
+## Implementation checkpoints
+
+Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
+
+- [ ] **LML-02.1 - Estimate instrumental noise and correlations**: Compare regression and learned spectral/covariance models on controlled independent realizations. Measure spectral error, parameter recovery, calibration and covariance validity.
+- [ ] **LML-03.1 - Learn TDI representations**: Compare time-series, spectral and multi-channel architectures under variable delay and sampling. Measure reconstruction error and robustness to missing/corrupted channels.
+- [ ] **LML-04.1 - Detect and characterize DWD and compact-binary signals**: Define matched train/test injections on independently generated populations. Evaluate false alarms, detection efficiency, parameter bias and calibrated uncertainty.
+- [ ] **LML-05.1 - Compare astrophysical and cosmological SGWB separation models**: Evaluate ML and DL estimators on joint component injections with varying foreground/noise assumptions; compare common likelihood-compatible inputs and calibrated reference artifacts.
+- [ ] **LML-06.1 - Study EMRI resolution and subtraction**: Evaluate overlapping-source detection, estimated waveform residuals, PSD/CSD closure and uncertainty. Keep detection and resolution distinct in labels.
+- [ ] **LML-07.1 - Develop directional and map-learning experiments**: Test harmonic or pixel-domain recovery for known anisotropy, masks and resolution changes; report leakage and transfer across simulated conditions.
+- [ ] **LML-08.1 - Benchmark inference across model families**: Train independently implemented PyTorch, JAX, TensorFlow and scikit-learn models where scientifically appropriate, using identical split manifests and metrics; report negative results and resource cost.
