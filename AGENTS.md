@@ -30,6 +30,8 @@ Own LISA-specific learning experiments, with shared data contracts and evaluatio
 - LML-03.1: Learn TDI representations.
 - LML-04.1: Detect and characterize DWD and compact-binary signals.
 - LML-05.1: Compare astrophysical and cosmological SGWB separation models.
+- LML-05.2: Compare conditional distributions on common SGWB datasets.
+- LML-05.3: Extend mixed-background experiments.
 - LML-06.1: Study EMRI resolution and subtraction.
 - LML-07.1: Develop directional and map-learning experiments.
 - LML-08.1: Benchmark inference across model families.

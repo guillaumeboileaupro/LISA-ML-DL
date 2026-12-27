@@ -26,3 +26,10 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 ## Current implementation evidence
 
 - LML-02.1: An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 16) MLP on independent A/E/T averaged periodograms. The targets are log10 multipliers of the normalized optical and acceleration power levels. See [validation](docs/VALIDATION.md). Physical qualification, predictive calibration and independent framework comparisons remain open.
+
+## Spectral separation and predictive distributions
+
+- [ ] **LML-05.2 - Compare conditional distributions on common SGWB datasets**: Compare empirical tree-based predictive distributions and joint neural conditional density estimation on identical, independently partitioned simulations, with explicit priors, bounds and nuisance assumptions. Evaluate marginal and joint coverage, discrete simulation-based calibration ranks, posterior predictive spectra and shifted foregrounds. Do not equate empirical leaf distributions or point predictions with exact posteriors. Use externally generated calibrated reference posterior artifacts without importing the reference estimator.
+- [ ] **LML-05.3 - Extend mixed-background experiments**: Add explicitly verified cosmic-string and phase-transition models, Galactic and extragalactic DWDs, BBH/BNS and EMRI components, independent noise/foreground shifts, correlated-channel models and parameter identifiability experiments. Track simulation cost, training cost, amortized inference time, memory and uncertainty.
+
+Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment trains a joint empirical forest and a neural point regressor using shared physical model packages and common metrics. See [validation](docs/VALIDATION.md). Joint neural density and calibrated comparative inference remain open.

@@ -18,3 +18,5 @@
 Each integration records the compatible release and shared schema version in its manifest. Package dependency constraints are added only after the referenced artifacts and their interfaces are available. Optional GPU, scheduler, model and framework adapters do not prevent basic independent installation.
 
 The experiment dependency revisions and tested numerical backend versions are pinned in [requirements-experiment.txt](../requirements-experiment.txt). Install only for the scikit-learn experiment; future framework adapters are separate.
+
+The mixed-background benchmark also consumes the pinned GW-Cosmology, GW-Sources, DWDs and LISA-Cosmology revisions. It shares the public simulator inputs and metrics, not statistical inference implementations.

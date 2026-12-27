@@ -58,3 +58,7 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 - Version constraints and schema compatibility tests before adding runtime dependencies.
 - Native bindings are optional until their platform builds and numerical checks pass.
 - No circular dependency between implementation packages.
+
+## Mixed-background experiment dependencies
+
+The scikit-learn experiment consumes detector-independent GW-Cosmology, GW-Sources and optional DWDs physical models, LISA-Noise and LISA-TDI response references, LISA-Cosmology projection interfaces, and GW-ML-DL evaluation contracts. Dependency revisions are pinned in requirements-experiment.txt. Reference predictive draws can be loaded as externally supplied artifacts using common parameter and data conventions; the learning package does not depend on a classical estimator.

@@ -39,3 +39,20 @@ Seed 2026; 512 training, 128 validation and 128 held-out test realizations, gene
 The optimizer reached its iteration limit in the MLP run; output reports the convergence warning. The measurements are specific to this generated dataset and seed, not proof of neural-model superiority. Automated tests train both models on smaller independent realizations and check finite errors.
 
 No astrophysical foreground, moving-arm instrument, nonstationarity or full detector simulation; not a reproduction of the Fisher/MCMC results or sensitivity claims in the cited paper. No uncertainty calibration, distribution-shift validation, GPU benchmark, real-data qualification or independent PyTorch/JAX/TensorFlow models yet.
+
+## Executed mixed-background learning experiment
+
+The phase-transition benchmark uses the published phenomenological shape, a named sky-averaged response approximation, stationary equal-arm noise, an independent smooth Galactic DWD foreground and a compact-binary power-law foreground. Explicit synthetic parameter ranges and coefficients are declared in the simulator. The one-sided total strain spectrum is mapped using the response normalization specified in the cited 2021 study. A/E averages and a noise-only T channel use independent Gamma draws, not a time series or an instrument sensitivity forecast.
+
+Seed 2026, 768 independent training realizations, 128 validation realizations and 128 held-out test realizations. A separate 128-realization foreground-shift set scales the foreground by 1.2. NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, Linux CPU, one BLAS/OpenMP thread. Test RMSE and empirical 90% interval coverage:
+
+| Parameter | Forest RMSE (dex) | MLP RMSE (dex) | Forest 90% coverage |
+| --- | ---: | ---: | ---: |
+| Optical power multiplier | 0.1015 | 0.0119 | 0.938 |
+| Acceleration power multiplier | 0.0578 | 0.0158 | 1.000 |
+| Phase-transition peak Omega | 0.3307 | 0.3078 | 0.914 |
+| Phase-transition peak frequency | 0.2292 | 0.2212 | 0.898 |
+
+The MLP reached its iteration limit. The forest intervals are empirical predictions; 100% observed coverage for acceleration at the nominal 90% level is evidence of overcoverage on this sample, not successful calibration. The synthetic model has limited identifiability for peak amplitude/frequency. No joint neural density estimator, calibrated reference posterior comparison, or physical detector qualification is claimed. The command also reports separate foreground-shift metrics.
+
+References: [phase transitions](https://doi.org/10.1088/1475-7516/2023/02/056), [modulated Galactic foreground](https://doi.org/10.1093/mnras/stab2575), [cosmic strings](https://doi.org/10.1103/PhysRevD.105.023510) for a future model extension. The benchmark is a new controlled simulation, not a reproduction of these papers' numerical conclusions.
