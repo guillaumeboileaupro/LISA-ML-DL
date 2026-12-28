@@ -108,3 +108,32 @@ nonstationary delays or physical correlated spectra is established.
 
 Reproduce with
 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.masked_spectra --seed 2026`.
+
+## Complex covariance mixed-background experiment
+
+LML-02.1 / LML-05.1 / LML-05.3: 24 positive frequencies span 0.0002-0.018 Hz. Independent and correlated optical link covariance are projected with the explicit equal-arm Michelson transfer and AET transformation. Acceleration uses the symmetric analytic reference, separately from optical noise. The astrophysical template is a fixed Galactic broken power plus extragalactic power law, and the cosmological template is the fixed double-break phase-transition model. Both use the cited sky-averaged power response R/2 in the total-strain convention, with T assumed signal-free. The foreground and transition scales are controlled injections, not measured sky spectra. The shift changes optical fractions and relative delays; no moving-arm or precursor transfer is included.
+
+Common protocol: 512 training, 128 independent calibration, 128 test and 128 transfer-shift realizations, 48 independent proper complex draws per frequency, seed 2026, component multipliers independently uniform on [0.25, 2.5]. Calibrated 90% intervals are marginal split-conformal residual intervals; transfer coverage is not presumed. Fixed nominal whitening preserves relative complex cross powers. Full features include both quadratures; auto-only features discard them. Candidate models produce nonnegative combinations of PSD basis matrices; the baseline is bounded least squares in whitened feature space, not maximum Wishart likelihood.
+
+| Features | Evaluation | Method | Noise CSD RMSE | Signal CSD RMSE | Last-channel noise PSD RMSE |
+| --- | --- | --- | ---: | ---: | ---: |
+| full | test | bounded_ls | 0.0247 | 0.0152 | 0.0365 |
+| full | test | ridge | 0.0336 | 0.0190 | 0.0524 |
+| full | test | mlp | 0.0803 | 0.0327 | 0.1145 |
+| full | transfer_shift | bounded_ls | 0.1064 | 0.0158 | 0.0482 |
+| full | transfer_shift | ridge | 0.1450 | 0.0238 | 0.2279 |
+| full | transfer_shift | mlp | 0.1653 | 0.0327 | 0.2239 |
+| diagonal | test | bounded_ls | 0.0281 | 0.0152 | 0.0389 |
+| diagonal | test | ridge | 0.0292 | 0.0164 | 0.0452 |
+| diagonal | test | mlp | 0.0559 | 0.0201 | 0.0942 |
+| diagonal | transfer_shift | bounded_ls | 0.1259 | 0.0157 | 0.0684 |
+| diagonal | transfer_shift | ridge | 0.1227 | 0.0174 | 0.0698 |
+| diagonal | transfer_shift | mlp | 0.1306 | 0.0201 | 0.0939 |
+
+All RMSE columns are dimensionless powers normalized by the fixed nominal reference auto scales; last channel is T or N and is not assumed noise-free. Full details (all coefficient biases, RMSEs, marginal coverages, interval widths, clipping rates and convergence flags): [machine-readable results](results/correlated_background_seed2026.json).
+
+Full-feature condition number is 620.84 (rank 5), indicating poor separation of some components despite a formally full-rank design. In the nominal test the full-feature bounded LS correlated-optical RMSE is 0.354 versus 0.540 with autos alone. Under shift the full-feature optical RMSE rises to 1.048 and nominal 90% interval coverage falls from 0.977 to 0.508. The full-feature MLP did not meet its optimization tolerance within 500 iterations; neither nominal spectral error nor shift robustness establishes superiority over bounded LS. The astrophysical coefficient is poorly identified at these injection powers (full-feature bounded LS RMSE 1.218 for a support of 0.25-2.5), despite much smaller total signal CSD error.
+
+Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.correlated_background --seed 2026`. Observed end-to-end subprocess wall time 6.643 s and peak RSS 158300 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
+
+The fixed-shape controlled comparison closes the synthetic noise-estimation checkpoint only. Broader SGWB component populations, nuisance parameters, independently calibrated reference posteriors, Pathfinder data, moving-arm delays and time-domain models remain open.

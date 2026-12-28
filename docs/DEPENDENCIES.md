@@ -2,10 +2,10 @@
 
 | Repository | Integration role |
 | --- | --- |
-| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Planned required integration dependency |
-| [GW-ML-DL](https://github.com/guillaumeboileaupro/GW-ML-DL) | Planned required integration dependency |
-| [LISA-Noise](https://github.com/guillaumeboileaupro/LISA-Noise) | Planned required integration dependency |
-| [LISA-TDI](https://github.com/guillaumeboileaupro/LISA-TDI) | Planned required integration dependency |
+| [GW-Core](https://github.com/guillaumeboileaupro/GW-Core) | Spectral integration (schema 1) |
+| [GW-ML-DL](https://github.com/guillaumeboileaupro/GW-ML-DL) | Shared covariance experiment and calibration |
+| [LISA-Noise](https://github.com/guillaumeboileaupro/LISA-Noise) | Complex optical link CSD and noise references |
+| [LISA-TDI](https://github.com/guillaumeboileaupro/LISA-TDI) | Static optical Michelson and AET covariance |
 | [LISA-Source](https://github.com/guillaumeboileaupro/LISA-Source) | Planned required integration dependency |
 | [LISA-Cosmology](https://github.com/guillaumeboileaupro/LISA-Cosmology) | Planned required integration dependency |
 | [DWDs](https://github.com/guillaumeboileaupro/DWDs) | Optional adapter or integration |

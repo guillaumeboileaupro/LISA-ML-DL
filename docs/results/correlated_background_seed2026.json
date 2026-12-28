@@ -1,0 +1,560 @@
+{
+  "seed": 2026,
+  "counts": [
+    512,
+    128,
+    128,
+    128
+  ],
+  "averages": 48,
+  "bounds": [
+    0.25,
+    2.5
+  ],
+  "features": {
+    "full": {
+      "rank": 5,
+      "condition_number": 620.8406697966534,
+      "convergence": {
+        "ridge": true,
+        "mlp": false
+      },
+      "cases": {
+        "test": {
+          "bounded_ls": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": -0.0019556456162619414,
+                "rmse": 0.19187182112335782,
+                "coverage_90": 0.953125,
+                "mean_interval_width": 0.7482623659523688
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.00870400322926066,
+                "rmse": 0.35375391137202766,
+                "coverage_90": 0.9765625,
+                "mean_interval_width": 1.3037840866352695
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.002952783264255729,
+                "rmse": 0.04990074776445736,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 0.16640214079892984
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.07684541628906598,
+                "rmse": 1.2180027262420872,
+                "coverage_90": 0.875,
+                "mean_interval_width": 1.91343297689936
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.0037059206345084732,
+                "rmse": 0.19943670099430255,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 0.6051064889510273
+              }
+            },
+            "noise_csd_rmse": 0.024655395182671534,
+            "signal_csd_rmse": 0.015191505657248475,
+            "last_channel_noise_psd_rmse": 0.03651328334833558,
+            "raw_outside_bounds_fraction": 0.0
+          },
+          "ridge": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": -0.0020360283618307516,
+                "rmse": 0.21359110817328347,
+                "coverage_90": 0.96875,
+                "mean_interval_width": 0.8287812358537108
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.01579690040738912,
+                "rmse": 0.4070377822621997,
+                "coverage_90": 0.96875,
+                "mean_interval_width": 1.4474950975106355
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": 0.0002968172284478947,
+                "rmse": 0.06844788600314548,
+                "coverage_90": 0.8359375,
+                "mean_interval_width": 0.20055368311986116
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.14327822886869984,
+                "rmse": 0.8150594700556182,
+                "coverage_90": 0.875,
+                "mean_interval_width": 1.9695129071926276
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": -0.017802995241301665,
+                "rmse": 0.24882955329878018,
+                "coverage_90": 0.9140625,
+                "mean_interval_width": 0.8263785956135755
+              }
+            },
+            "noise_csd_rmse": 0.0336343448793552,
+            "signal_csd_rmse": 0.019004423817171375,
+            "last_channel_noise_psd_rmse": 0.052393040572780644,
+            "raw_outside_bounds_fraction": 0.0453125
+          },
+          "mlp": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.014252197899356944,
+                "rmse": 0.2711502420397888,
+                "coverage_90": 0.9296875,
+                "mean_interval_width": 1.0040478637647203
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.07672583459228213,
+                "rmse": 0.5187342373510548,
+                "coverage_90": 0.9609375,
+                "mean_interval_width": 1.6831132488376235
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": 0.015636113148026348,
+                "rmse": 0.19742042788984906,
+                "coverage_90": 0.921875,
+                "mean_interval_width": 0.6787880723085207
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.25522568923981176,
+                "rmse": 0.912969798124205,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 2.0033913380802972
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": -0.023204383543216297,
+                "rmse": 0.4315579202285811,
+                "coverage_90": 0.921875,
+                "mean_interval_width": 1.2579613422178968
+              }
+            },
+            "noise_csd_rmse": 0.08030910909225322,
+            "signal_csd_rmse": 0.03270743135725197,
+            "last_channel_noise_psd_rmse": 0.11448388749637484,
+            "raw_outside_bounds_fraction": 0.06875
+          }
+        },
+        "transfer_shift": {
+          "bounded_ls": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.5690077392145284,
+                "rmse": 0.676153680883594,
+                "coverage_90": 0.4140625,
+                "mean_interval_width": 0.6550498272879888
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.8580030239038478,
+                "rmse": 1.0479417703386742,
+                "coverage_90": 0.5078125,
+                "mean_interval_width": 0.9342917467026859
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.006520627266046134,
+                "rmse": 0.04819217587391054,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 0.16607966953121958
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": 0.3056178482779523,
+                "rmse": 1.1673244095326265,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 1.9097717496004503
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.014902925778901576,
+                "rmse": 0.20731169075578307,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 0.6093565368700017
+              }
+            },
+            "noise_csd_rmse": 0.10642839007852789,
+            "signal_csd_rmse": 0.015837075508724204,
+            "last_channel_noise_psd_rmse": 0.048218692162752076,
+            "raw_outside_bounds_fraction": 0.0
+          },
+          "ridge": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.6717323049619834,
+                "rmse": 0.8290753625414647,
+                "coverage_90": 0.390625,
+                "mean_interval_width": 0.6733157825686331
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -1.0329079538607564,
+                "rmse": 1.2104450961650737,
+                "coverage_90": 0.3828125,
+                "mean_interval_width": 0.9115191037154537
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.009855750672503192,
+                "rmse": 0.064794317082154,
+                "coverage_90": 0.890625,
+                "mean_interval_width": 0.2005473588493052
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.3838308554683884,
+                "rmse": 0.9133210674145741,
+                "coverage_90": 0.796875,
+                "mean_interval_width": 1.8271132175063722
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.15988361565804082,
+                "rmse": 0.31760517401387117,
+                "coverage_90": 0.859375,
+                "mean_interval_width": 0.808967441236177
+              }
+            },
+            "noise_csd_rmse": 0.14503452759824936,
+            "signal_csd_rmse": 0.023794299723579337,
+            "last_channel_noise_psd_rmse": 0.22791149004161618,
+            "raw_outside_bounds_fraction": 0.2828125
+          },
+          "mlp": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.6171997809938535,
+                "rmse": 0.7787274064238058,
+                "coverage_90": 0.5078125,
+                "mean_interval_width": 0.8592241781968415
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.8973964738496091,
+                "rmse": 1.1197037746973018,
+                "coverage_90": 0.546875,
+                "mean_interval_width": 1.2057677263455286
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": 0.1706481744933477,
+                "rmse": 0.2764997196979608,
+                "coverage_90": 0.8359375,
+                "mean_interval_width": 0.6623105025545453
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.12210498686640736,
+                "rmse": 0.933053837443503,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 1.9866054534365585
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.0549667610315966,
+                "rmse": 0.4286868521240906,
+                "coverage_90": 0.90625,
+                "mean_interval_width": 1.2944976754429725
+              }
+            },
+            "noise_csd_rmse": 0.16532863936455408,
+            "signal_csd_rmse": 0.032652158318848226,
+            "last_channel_noise_psd_rmse": 0.22394603072763694,
+            "raw_outside_bounds_fraction": 0.20625
+          }
+        }
+      }
+    },
+    "diagonal": {
+      "rank": 5,
+      "condition_number": 634.2910640779698,
+      "convergence": {
+        "ridge": true,
+        "mlp": false
+      },
+      "cases": {
+        "test": {
+          "bounded_ls": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": -0.004773393567552101,
+                "rmse": 0.2972875194372379,
+                "coverage_90": 0.9609375,
+                "mean_interval_width": 1.1071906388665311
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.003995842478114802,
+                "rmse": 0.5400223850649998,
+                "coverage_90": 0.9609375,
+                "mean_interval_width": 1.6873903207457657
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.002924527253680077,
+                "rmse": 0.049899506100325876,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 0.1678861978758005
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.09824960816960479,
+                "rmse": 1.2099306904834257,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 1.947120247570827
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.004317032550054417,
+                "rmse": 0.20008531478404734,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 0.6067209835149587
+              }
+            },
+            "noise_csd_rmse": 0.028132913544815195,
+            "signal_csd_rmse": 0.015232848222549203,
+            "last_channel_noise_psd_rmse": 0.0389343395781647,
+            "raw_outside_bounds_fraction": 0.0
+          },
+          "ridge": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": -0.0031879305310579284,
+                "rmse": 0.22807874333717001,
+                "coverage_90": 0.9921875,
+                "mean_interval_width": 0.9100375776817845
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.014907447606269265,
+                "rmse": 0.4326517816085003,
+                "coverage_90": 0.9765625,
+                "mean_interval_width": 1.6106853643068144
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.001553472444048192,
+                "rmse": 0.05458361034295832,
+                "coverage_90": 0.875,
+                "mean_interval_width": 0.17559794982969176
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.155834426692041,
+                "rmse": 0.6803193130390258,
+                "coverage_90": 0.9140625,
+                "mean_interval_width": 2.0187827874517295
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": -0.0015375153760975434,
+                "rmse": 0.2161587281065001,
+                "coverage_90": 0.921875,
+                "mean_interval_width": 0.7614571455399717
+              }
+            },
+            "noise_csd_rmse": 0.02917002677380182,
+            "signal_csd_rmse": 0.01642023998235585,
+            "last_channel_noise_psd_rmse": 0.0451661275119908,
+            "raw_outside_bounds_fraction": 0.028125
+          },
+          "mlp": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.043523746594960784,
+                "rmse": 0.40855277160691256,
+                "coverage_90": 0.890625,
+                "mean_interval_width": 1.0709437784762637
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": -0.08026104086650179,
+                "rmse": 0.7362926541663405,
+                "coverage_90": 0.8671875,
+                "mean_interval_width": 1.6769116667997566
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.004343997622545307,
+                "rmse": 0.09607111035961563,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 0.2929572291830054
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": 0.055291798678746895,
+                "rmse": 0.9021385849971508,
+                "coverage_90": 0.96875,
+                "mean_interval_width": 2.088189041845901
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.013455871783366843,
+                "rmse": 0.2636475714018272,
+                "coverage_90": 0.859375,
+                "mean_interval_width": 0.7456564229995525
+              }
+            },
+            "noise_csd_rmse": 0.05589497869945165,
+            "signal_csd_rmse": 0.02008943082216549,
+            "last_channel_noise_psd_rmse": 0.09419048550902727,
+            "raw_outside_bounds_fraction": 0.0984375
+          }
+        },
+        "transfer_shift": {
+          "bounded_ls": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.03346507728035774,
+                "rmse": 0.3440244687966992,
+                "coverage_90": 0.9140625,
+                "mean_interval_width": 1.0421782528700638
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": 0.17651008524548153,
+                "rmse": 0.6396153597006797,
+                "coverage_90": 0.953125,
+                "mean_interval_width": 1.6169031885535223
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.005906830707058944,
+                "rmse": 0.04818724948550092,
+                "coverage_90": 0.875,
+                "mean_interval_width": 0.1675341042577822
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": 0.4064229359429783,
+                "rmse": 1.2043425134036285,
+                "coverage_90": 0.8828125,
+                "mean_interval_width": 1.9502534853963795
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.028210534470931706,
+                "rmse": 0.20531989924635025,
+                "coverage_90": 0.890625,
+                "mean_interval_width": 0.6105724405829922
+              }
+            },
+            "noise_csd_rmse": 0.1258542981004552,
+            "signal_csd_rmse": 0.015733292745227983,
+            "last_channel_noise_psd_rmse": 0.06837483874977275,
+            "raw_outside_bounds_fraction": 0.0
+          },
+          "ridge": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.07908090814131158,
+                "rmse": 0.31573328498886993,
+                "coverage_90": 0.890625,
+                "mean_interval_width": 0.8936324981672137
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": 0.06802888540145516,
+                "rmse": 0.5030615523735339,
+                "coverage_90": 0.9375,
+                "mean_interval_width": 1.5968154223805104
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.005406421758873725,
+                "rmse": 0.05233599627503191,
+                "coverage_90": 0.90625,
+                "mean_interval_width": 0.1753175432644764
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": 0.10685350776423434,
+                "rmse": 0.7537733102503527,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 2.0127879995074345
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.025778057099152762,
+                "rmse": 0.22970183697158716,
+                "coverage_90": 0.9375,
+                "mean_interval_width": 0.7611248038544558
+              }
+            },
+            "noise_csd_rmse": 0.12265727166551306,
+            "signal_csd_rmse": 0.017440334319198912,
+            "last_channel_noise_psd_rmse": 0.0697713732720751,
+            "raw_outside_bounds_fraction": 0.0328125
+          },
+          "mlp": {
+            "components": {
+              "independent_optical": {
+                "count": 128,
+                "bias": 0.014456938017379087,
+                "rmse": 0.42595898121079745,
+                "coverage_90": 0.8203125,
+                "mean_interval_width": 1.0056543409882786
+              },
+              "correlated_optical": {
+                "count": 128,
+                "bias": 0.20724013491065646,
+                "rmse": 0.7678698301186201,
+                "coverage_90": 0.875,
+                "mean_interval_width": 1.6786888518321248
+              },
+              "acceleration": {
+                "count": 128,
+                "bias": -0.010472917016609542,
+                "rmse": 0.09143559376873099,
+                "coverage_90": 0.890625,
+                "mean_interval_width": 0.2908449810319031
+              },
+              "astrophysical": {
+                "count": 128,
+                "bias": -0.007505332979700903,
+                "rmse": 0.9511897859994768,
+                "coverage_90": 0.9375,
+                "mean_interval_width": 2.076142377319223
+              },
+              "phase_transition": {
+                "count": 128,
+                "bias": 0.004395196763782006,
+                "rmse": 0.2633912514616823,
+                "coverage_90": 0.8984375,
+                "mean_interval_width": 0.7327410616926024
+              }
+            },
+            "noise_csd_rmse": 0.13060171460829592,
+            "signal_csd_rmse": 0.020055141707574334,
+            "last_channel_noise_psd_rmse": 0.09385622150225562,
+            "raw_outside_bounds_fraction": 0.121875
+          }
+        }
+      }
+    }
+  }
+}

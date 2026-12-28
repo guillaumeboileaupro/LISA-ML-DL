@@ -68,3 +68,7 @@ realization. It compares a symmetry-based reference with masked Ridge and
 MLP regressors decoded through the stationary equal-arm noise templates.
 The output includes per-channel log-PSD errors, missing-bin errors,
 noise-power parameter errors and optimizer warnings. See [validation](docs/VALIDATION.md).
+
+### Correlated background benchmark
+
+Run `python -m lisa_ml_dl.correlated_background --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in A/E/T, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).

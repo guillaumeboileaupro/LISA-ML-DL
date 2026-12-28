@@ -1,10 +1,11 @@
 numpy==2.3.5
 scipy==1.17.0
 scikit-learn==1.8.0
-gw-ml-dl @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@11332bb0ca6ee83e2e735a7f109145e7e9268cbc
-lisa-noise @ git+https://github.com/guillaumeboileaupro/LISA-Noise.git@524163417015da939be0cc6c3cf68a2ae54c2f44
-lisa-tdi @ git+https://github.com/guillaumeboileaupro/LISA-TDI.git@f379579c72889fdd073cd10fd0aa65e68f1aad82
+gw-ml-dl[sklearn-covariance] @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@36cc51d73112e5b6500847cd9d1454c08860d4ec
+lisa-noise[spectral] @ git+https://github.com/guillaumeboileaupro/LISA-Noise.git@3756a544c87dac0e1686c3eb6f5b12c972dfd428
+lisa-tdi[spectral] @ git+https://github.com/guillaumeboileaupro/LISA-TDI.git@c41a3017fb3b326a59f6aa9e122d6ea1b7efcaca
 gw-cosmology @ git+https://github.com/guillaumeboileaupro/GW-Cosmology.git@58bbe861251a74d7d65f0d8ec0d65da69d77aa4d
 gw-sources @ git+https://github.com/guillaumeboileaupro/GW-Sources.git@ae53f7580f26996941553e7ef9bbf4053f83fef0
 dwds @ git+https://github.com/guillaumeboileaupro/DWDs.git@6d34b16b6240864cf80c87a480cb28132bec11d7
 lisa-cosmology @ git+https://github.com/guillaumeboileaupro/LISA-Cosmology.git@af37db844d12f887e5234d3b115e8e6b72fff85a
+gw-core[spectral] @ git+https://github.com/guillaumeboileaupro/GW-Core.git@7779e76c5e422eb1db2c4b0a4665f3d8ed2e3bcc
