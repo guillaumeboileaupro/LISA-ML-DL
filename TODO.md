@@ -33,3 +33,10 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 - [ ] **LML-05.3 - Extend mixed-background experiments**: Add explicitly verified cosmic-string and phase-transition models, Galactic and extragalactic DWDs, BBH/BNS and EMRI components, independent noise/foreground shifts, correlated-channel models and parameter identifiability experiments. Track simulation cost, training cost, amortized inference time, memory and uncertainty.
 
 Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment trains a joint empirical forest, a neural point regressor and a bounded joint autoregressive neural histogram density using shared physical model packages and common metrics. See [validation](docs/VALIDATION.md). Continuous density models, convergence, joint calibration and calibrated comparative inference remain open.
+
+- LML-03.1 / LML-02.1 (partial): Trained masked Ridge/MLP regressors for
+  latent A/E/T instrumental PSD reconstruction. Independent tests cover
+  wholly missing A or T, a flagged frequency band, unflagged outliers and
+  shifted constant light times and averaging counts. Moving-arm delays,
+  correlated observations, time-domain architectures and predictive
+  calibration remain open. See [validation](docs/VALIDATION.md).

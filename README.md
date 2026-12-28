@@ -56,3 +56,15 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.noise_le
 ## Licence
 
 GPL-3.0-only. See [LICENSE](LICENSE).
+
+### Masked A/E/T spectral reconstruction
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.masked_spectra --seed 2026
+```
+
+The experiment estimates the latent noise PSD, not the missing random
+realization. It compares a symmetry-based reference with masked Ridge and
+MLP regressors decoded through the stationary equal-arm noise templates.
+The output includes per-channel log-PSD errors, missing-bin errors,
+noise-power parameter errors and optimizer warnings. See [validation](docs/VALIDATION.md).
