@@ -49,3 +49,8 @@ Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment
 
 - [ ] Ingest only qualified, calibrated fractional-frequency XYZ/AET or explicitly calibrated strain, with TDI generation, response version, sampling, band and independent realization groups; compare input periodograms to the detector model before training.
 - [ ] Establish one short noise-only baseline against a conventional estimator, then add a single source, foreground and cosmological component stepwise. Existing analytic covariance/spectral fixtures remain numerical only; preserve separate framework implementations and held-out physical configurations.
+
+## Next integrated scientific milestones (2026-12-29)
+
+- [ ] **LML-03.2**: Ingest the moving-arm harmonic observation only as a numerical integration fixture using generation, geometry, phase/frame and validity metadata; check the nonzero T response and explicit complex CSD before enabling scientific training.
+- [ ] **LML-05.4 / LML-06.2**: Wait for independently qualified broadband LISA response and DWD/EMRI populations before training joint background separation. Compare classical full covariance on identical independently grouped realizations; include covariance degeneracy, orbital distribution shift and residual cross terms as negative controls.
