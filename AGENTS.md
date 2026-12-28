@@ -36,6 +36,10 @@ Own LISA-specific learning experiments, with shared data contracts and evaluatio
 - LML-07.1: Develop directional and map-learning experiments.
 - LML-08.1: Benchmark inference across model families.
 
+## Scientific input acceptance
+
+Use the [data qualification requirements](docs/DATA_QUALIFICATION.md) before scientific model training. Numerical fixtures must remain explicitly identified and opt-in; verified file identity and finite samples do not imply physical calibration or independent realizations. Keep scientific checkpoints open until the reference comparisons pass.
+
 ## Checks
 
 ```bash

@@ -16,3 +16,5 @@ Pin archive/version and checksum; establish licence and physical provenance. Ver
 **Status: BLOCKED.** The source metadata and reference operators exist; actual input files, reference comparisons and independence checks have not been qualified.
 
 The historical Python evaluation entry points now require the explicit keyword `synthetic_fixture=True` as well as the CLI opt-in. Default scientific evaluation does not run unqualified numerical mixtures.
+
+LISA official noise-4a data have been fully checked for finite samples, uniform timestamps and one-sided empirical CSD. The [reference record](https://github.com/guillaumeboileaupro/LISA-Noise/blob/main/docs/results/noise-4a_reference.json) is a single TDI-2 noise-only realization in carrier frequency Hz; independent physical model residuals and signal datasets remain open.
