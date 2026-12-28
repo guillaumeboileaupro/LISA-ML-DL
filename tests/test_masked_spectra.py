@@ -54,7 +54,7 @@ class MaskedSpectraTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
                          "synthetic training fixture is opt-in; not scientifically qualified")
     def test_actual_fit_and_reconstruction(self):
-        result = evaluate(2026, (96, 16, 16))
+        result = evaluate(2026, (96, 16, 16), synthetic_fixture=True)
         for model in ("ridge", "mlp"):
             case = result["cases"]["missing_T"][model]
             self.assertEqual(case["psd"]["T"]["unavailable"]["count"], 16*24)

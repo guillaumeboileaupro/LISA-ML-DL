@@ -31,7 +31,7 @@ class SGWBLearningTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
                          "synthetic training fixture is opt-in; not scientifically qualified")
     def test_train_and_evaluate(self):
-        result = evaluate(2026,(96,24,24),draws=32)
+        result = evaluate(2026,(96,24,24),draws=32, synthetic_fixture=True)
         for case in ("validation","test","foreground_shift"):
             for name in PARAMETERS:
                 row = result["cases"][case][name]

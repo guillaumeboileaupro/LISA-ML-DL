@@ -76,7 +76,9 @@ def mixture(*, shifted: bool = False) -> Mixture:
 
 
 def evaluate(seed: int = 2026, counts: tuple[int, ...] = (512, 128, 128, 128),
-             averages: int = 48) -> dict:
+             averages: int = 48, *, synthetic_fixture: bool = False) -> dict:
+    if synthetic_fixture is not True:
+        raise ValueError("unqualified numerical fixture; explicit synthetic_fixture=True required")
     return evaluate_mixtures(mixture(), mixture(shifted=True), SIGNALS,
                              seed=seed, counts=counts, averages=averages)
 
@@ -89,7 +91,7 @@ def main():
     args = parser.parse_args()
     if not args.synthetic_fixture:
         parser.error("scientific training is blocked pending DATA_QUALIFICATION.md; use --synthetic-fixture only for numerical development")
-    print(json.dumps(evaluate(seed=args.seed), indent=2, allow_nan=False))
+    print(json.dumps(evaluate(seed=args.seed, synthetic_fixture=True), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
