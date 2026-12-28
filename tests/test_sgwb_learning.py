@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 import numpy as np
 
@@ -27,6 +28,8 @@ class SGWBLearningTests(unittest.TestCase):
         self.assertEqual(draws.shape,(2,24,2))
         self.assertTrue(np.all((draws[:,:,0]>=0)&(draws[:,:,0]<=39)))
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_train_and_evaluate(self):
         result = evaluate(2026,(96,24,24),draws=32)
         for case in ("validation","test","foreground_shift"):

@@ -1,5 +1,7 @@
 # Validation
 
+**Data qualification:** previous experiments are numerical synthetic fixtures, not scientific validation or calibrated detector data. Scientific training is blocked until [data qualification](DATA_QUALIFICATION.md) is satisfied. Synthetic training commands require explicit opt-in.
+
 The scientific requirements and interface design are defined. Model implementations and physical validation are planned.
 
 | Qualification | Evidence |
@@ -107,7 +109,7 @@ reconstruction of TDI noise, signals, missing random time series,
 nonstationary delays or physical correlated spectra is established.
 
 Reproduce with
-`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.masked_spectra --seed 2026`.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.masked_spectra --synthetic-fixture --seed 2026`.
 
 ## Complex covariance mixed-background experiment
 
@@ -134,6 +136,6 @@ All RMSE columns are dimensionless powers normalized by the fixed nominal refere
 
 Full-feature condition number is 620.84 (rank 5), indicating poor separation of some components despite a formally full-rank design. In the nominal test the full-feature bounded LS correlated-optical RMSE is 0.354 versus 0.540 with autos alone. Under shift the full-feature optical RMSE rises to 1.048 and nominal 90% interval coverage falls from 0.977 to 0.508. The full-feature MLP did not meet its optimization tolerance within 500 iterations; neither nominal spectral error nor shift robustness establishes superiority over bounded LS. The astrophysical coefficient is poorly identified at these injection powers (full-feature bounded LS RMSE 1.218 for a support of 0.25-2.5), despite much smaller total signal CSD error.
 
-Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.correlated_background --seed 2026`. Observed end-to-end subprocess wall time 6.643 s and peak RSS 158300 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
+Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.correlated_background --synthetic-fixture --seed 2026`. Observed end-to-end subprocess wall time 6.643 s and peak RSS 158300 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
 
-The fixed-shape controlled comparison closes the synthetic noise-estimation checkpoint only. Broader SGWB component populations, nuisance parameters, independently calibrated reference posteriors, Pathfinder data, moving-arm delays and time-domain models remain open.
+The fixed-shape comparison is numerical evidence only; the scientific checkpoint remains open. Broader SGWB component populations, nuisance parameters, independently calibrated reference posteriors, Pathfinder data, moving-arm delays and time-domain models remain open.

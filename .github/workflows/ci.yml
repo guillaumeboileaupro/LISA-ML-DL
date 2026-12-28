@@ -23,8 +23,9 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install -r requirements-experiment.txt -e .
-      - name: Run trained-model and simulation checks
+      - name: Run numerical contracts (synthetic training disabled)
         env:
+          GW_RUN_SYNTHETIC_TRAINING: "0"
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: .venv/bin/python -m unittest discover -s tests -v

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 
 import numpy as np
@@ -50,6 +51,8 @@ class MaskedSpectraTests(unittest.TestCase):
             masked_features(Observations(np.full_like(ref, np.nan), np.zeros_like(ref, bool)),
                             ref, self.data.light_times_s, self.data.averages)
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_actual_fit_and_reconstruction(self):
         result = evaluate(2026, (96, 16, 16))
         for model in ("ridge", "mlp"):

@@ -181,7 +181,11 @@ def evaluate(seed: int = 2026, counts: tuple[int,int,int] = (768,128,128),
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed",type=int,default=2026)
+    parser.add_argument("--synthetic-fixture", action="store_true",
+                        help="run an unqualified numerical training fixture")
     args = parser.parse_args()
+    if not args.synthetic_fixture:
+        parser.error("scientific training is blocked pending DATA_QUALIFICATION.md; use --synthetic-fixture only for numerical development")
     print(json.dumps(evaluate(args.seed),indent=2,allow_nan=False))
 
 

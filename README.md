@@ -1,5 +1,7 @@
 # LISA-ML-DL
 
+**Data qualification:** previous experiments are numerical synthetic fixtures, not scientific validation or calibrated detector data. Scientific training is blocked until [data qualification](docs/DATA_QUALIFICATION.md) is satisfied. Synthetic training commands require explicit opt-in.
+
 Public machine learning and deep learning experiments for LISA gravitational-wave science.
 
 ## Scope
@@ -13,7 +15,7 @@ An executable noise-only experiment compares Ridge and a two-hidden-layer (32, 1
 A second executable experiment learns four noise and phase-transition parameters from synthetic mixed A/E/T spectra. It compares a joint empirical leaf-distribution forest, a two-hidden-layer point regressor and a bounded autoregressive neural histogram density, including an independently generated foreground-shift scenario.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.sgwb_learning --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.sgwb_learning --synthetic-fixture --seed 2026
 ```
 
 ## Technology
@@ -43,7 +45,7 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-experiment.txt -e .
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.noise_learning --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.noise_learning --synthetic-fixture --seed 2026
 ```
 
 - [Requirements](SPECIFICATIONS.md)
@@ -60,7 +62,7 @@ GPL-3.0-only. See [LICENSE](LICENSE).
 ### Masked A/E/T spectral reconstruction
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.masked_spectra --seed 2026
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m lisa_ml_dl.masked_spectra --synthetic-fixture --seed 2026
 ```
 
 The experiment estimates the latent noise PSD, not the missing random
@@ -71,4 +73,4 @@ noise-power parameter errors and optimizer warnings. See [validation](docs/VALID
 
 ### Correlated background benchmark
 
-Run `python -m lisa_ml_dl.correlated_background --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in A/E/T, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).
+Run `python -m lisa_ml_dl.correlated_background --synthetic-fixture --seed 2026` after installing the pinned experiment requirements. The benchmark compares five-component covariance mixtures in A/E/T, bounded least squares, Ridge and MLP, with full complex CSD versus auto-only ablations. The independent calibration and transfer-shift tests report component recovery, noise and signal covariance errors, null-channel residuals and marginal coverage. See [validation](docs/VALIDATION.md) and [full metrics](docs/results/correlated_background_seed2026.json).

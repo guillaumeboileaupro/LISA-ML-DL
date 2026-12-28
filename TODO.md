@@ -15,7 +15,7 @@
 
 Complete these checkpoints within their parent tasks; keep the parent open until its acceptance checks are satisfied.
 
-- [x] **LML-02.1 - Estimate instrumental noise and correlations**: Compare regression and learned spectral/covariance models on controlled independent realizations. Measure spectral error, parameter recovery, calibration and covariance validity.
+- [ ] **LML-02.1 - Estimate instrumental noise and correlations**: Compare regression and learned spectral/covariance models on controlled independent realizations. Measure spectral error, parameter recovery, calibration and covariance validity.
 - [ ] **LML-03.1 - Learn TDI representations**: Compare time-series, spectral and multi-channel architectures under variable delay and sampling. Measure reconstruction error and robustness to missing/corrupted channels.
 - [ ] **LML-04.1 - Detect and characterize DWD and compact-binary signals**: Define matched train/test injections on independently generated populations. Evaluate false alarms, detection efficiency, parameter bias and calibrated uncertainty.
 - [ ] **LML-05.1 - Compare astrophysical and cosmological SGWB separation models**: Evaluate ML and DL estimators on joint component injections with varying foreground/noise assumptions; compare common likelihood-compatible inputs and calibrated reference artifacts.
@@ -42,3 +42,5 @@ Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment
   calibration remain open. See [validation](docs/VALIDATION.md).
 
 - LML-02.1: Optical cross-link propagation and separate acceleration powers now support controlled correlated AET noise plus astrophysical and phase-transition injections. The benchmark measures noise CSD and parameter errors, PSD-valid reconstructions, marginal calibration and coupling transfer failure. LML-05.1 / LML-05.3 remain open for broader sources, calibrated reference artifacts and realistic detector physics.
+
+- Scientific qualification reopened: the existing synthetic experiments establish numerical behavior only. See [data qualification](docs/DATA_QUALIFICATION.md). No scientific training until independently qualified data are available.

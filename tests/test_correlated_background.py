@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 
 import numpy as np
@@ -19,6 +20,8 @@ class CorrelatedBackgroundTests(unittest.TestCase):
         np.testing.assert_array_equal(basis[-2:, :, -1, :], 0.)
         self.assertGreater(np.min(np.linalg.eigvalsh(basis)), -1e-12)
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_independent_benchmark(self):
         result = evaluate(seed=12, counts=(64, 24, 24, 24), averages=24)
         self.assertEqual(set(result["features"]), {"full", "diagonal"})

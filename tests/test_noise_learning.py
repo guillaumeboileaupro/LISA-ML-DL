@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import os
 import unittest
 import numpy as np
 
@@ -15,6 +16,8 @@ class NoiseLearningTests(unittest.TestCase):
         self.assertTrue(set(first.identifiers).isdisjoint(second.identifiers))
         self.assertTrue(np.all(np.isfinite(first.features)))
 
+    @unittest.skipUnless(os.environ.get("GW_RUN_SYNTHETIC_TRAINING") == "1",
+                         "synthetic training fixture is opt-in; not scientifically qualified")
     def test_actual_fit_and_evaluation(self):
         result = evaluate(2026,(128,32,32))
         for model in ("ridge","mlp"):
