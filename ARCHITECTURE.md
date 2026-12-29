@@ -50,7 +50,9 @@ flowchart TD
 
 ## Execution
 
-Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapters; optional native kernels. CPU execution is the reference path when applicable. Accelerator and distributed execution are tested independently when implemented. Lightweight fixtures support independent development and avoid unnecessary runtime coupling.
+Rust-first production on Linux; independent C++20 scientific and CUDA/ROCm backends where justified. Python is a reference, notebook/CLI interface or framework-specific adapter, not the sole production engine. PyO3 binds Rust and pybind11 binds C++; common versioned data contracts, parallel CPU and distributed Slurm/HTCondor task design are required from the start. No unconditional CUDA dependency or silent backend fallback.
+
+Retain framework-specific training and scientific notebooks in Python; consume native Rust/C++ LISA observation, covariance and feature kernels for production. Do not treat historical T=0 approximations as moving-arm truth.
 
 ## Versioning
 
@@ -62,3 +64,8 @@ Python; PyTorch, JAX, TensorFlow and scikit-learn as independent framework adapt
 ## Mixed-background experiment dependencies
 
 The scikit-learn experiment consumes detector-independent GW-Cosmology, GW-Sources and optional DWDs physical models, LISA-Noise and LISA-TDI response references, LISA-Cosmology projection interfaces, and GW-ML-DL evaluation contracts. Dependency revisions are pinned in requirements-experiment.txt. Reference predictive draws can be loaded as externally supplied artifacts using common parameter and data conventions; the learning package does not depend on a classical estimator.
+
+
+## Shared physical constants
+
+Consume [GW-Constants](https://github.com/guillaumeboileaupro/GW-Constants) at a pinned compatible catalog version when physical or detector reference values are needed. Do not introduce local duplicates. Keep explicit model parameters, actual orbits, and historical reproduction fixtures distinct from the universal catalog.

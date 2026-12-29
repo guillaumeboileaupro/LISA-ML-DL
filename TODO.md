@@ -54,3 +54,10 @@ Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment
 
 - [ ] **LML-03.2**: Ingest the moving-arm harmonic observation only as a numerical integration fixture using generation, geometry, phase/frame and validity metadata; check the nonzero T response and explicit complex CSD before enabling scientific training.
 - [ ] **LML-05.4 / LML-06.2**: Wait for independently qualified broadband LISA response and DWD/EMRI populations before training joint background separation. Compare classical full covariance on identical independently grouped realizations; include covariance degeneracy, orbital distribution shift and residual cross terms as negative controls.
+
+## Native-first architecture correction
+
+- [ ] **Native production gate**: Retain framework-specific training and scientific notebooks in Python; consume native Rust/C++ LISA observation, covariance and feature kernels for production. Do not treat historical T=0 approximations as moving-arm truth. Record owned native API, shared data schema, independent scientific parity, Linux build, parallel CPU and bounded-memory measurements. Qualify CUDA/ROCm and distributed execution by workload; do not close this gate on documentation or Python-only tests.
+- [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.
+
+- [x] Replace audited production physical literals with GW-Constants 9fe32be; unchanged nominal model choices and independent test values. Verify remaining literals as model inputs or dedicated reference cases.
