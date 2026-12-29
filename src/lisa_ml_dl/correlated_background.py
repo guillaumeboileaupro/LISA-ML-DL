@@ -5,6 +5,7 @@ import argparse
 import json
 
 import numpy as np
+from gw_constants import C_M_S, LISA_NOMINAL_ARM_M
 
 from dwds.foreground import broken_power_omega
 from gw_core.contracts import FrequencyAxis
@@ -26,7 +27,7 @@ COMPONENTS = ("independent_optical", "correlated_optical", "acceleration",
               "astrophysical", "phase_transition")
 SIGNALS = COMPONENTS[-2:]
 AXIS = FrequencyAxis(tuple(np.geomspace(2e-4, 1.8e-2, 24)))
-LIGHT_TIME_S = 2.5e9 / 299792458
+LIGHT_TIME_S = LISA_NOMINAL_ARM_M / C_M_S
 HUBBLE_S_INV = 2.2e-18
 
 

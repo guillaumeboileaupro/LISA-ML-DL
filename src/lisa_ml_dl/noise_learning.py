@@ -6,6 +6,7 @@ import json
 import warnings
 
 import numpy as np
+from gw_constants import C_M_S, LISA_NOMINAL_ARM_M
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import Ridge
 from sklearn.neural_network import MLPRegressor
@@ -45,7 +46,7 @@ def simulate_noise_dataset(count: int, stream: np.random.SeedSequence,
                    NormalizedNoiseLevels(0,nominal.acceleration_psd)):
         rows = []
         for f in frequencies:
-            p = symmetric_noise_psd(float(f),2.5e9/299792458,*levels.link_psds(float(f)))
+            p = symmetric_noise_psd(float(f),LISA_NOMINAL_ARM_M/C_M_S,*levels.link_psds(float(f)))
             rows.append((p.ae,p.ae,p.t))
         components.append(rows)
     basis = np.array(components)

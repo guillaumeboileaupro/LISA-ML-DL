@@ -11,6 +11,7 @@ import json
 import warnings
 
 import numpy as np
+from gw_constants import C_M_S, LISA_NOMINAL_ARM_M
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.exceptions import ConvergenceWarning
@@ -55,7 +56,7 @@ def simulation(count: int, stream: np.random.SeedSequence, averages: int = 128,
     if count < 1 or averages < 1 or not np.isfinite(foreground_scale) or foreground_scale < 0:
         raise ValueError("invalid simulation counts or foreground multiplier")
     f = np.geomspace(1e-4,1.8e-2,32)
-    light_time, hubble = 2.5e9/299792458, 2.2e-18
+    light_time, hubble = LISA_NOMINAL_ARM_M/C_M_S, 2.2e-18
     nominal = NormalizedNoiseLevels()
     basis = []
     for levels in (NormalizedNoiseLevels(nominal.position_psd,0),
