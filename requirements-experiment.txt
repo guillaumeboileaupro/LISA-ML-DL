@@ -1,7 +1,7 @@
 numpy==2.3.5
 scipy==1.17.0
 scikit-learn==1.8.0
-gw-ml-dl[sklearn-covariance] @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@36cc51d73112e5b6500847cd9d1454c08860d4ec
+gw-ml-dl[sklearn-covariance] @ git+https://github.com/guillaumeboileaupro/GW-ML-DL.git@3d19a7f70d9780fe4019e7e6743a1c6c340a8b25
 lisa-noise[spectral] @ git+https://github.com/guillaumeboileaupro/LISA-Noise.git@3756a544c87dac0e1686c3eb6f5b12c972dfd428
 lisa-tdi[spectral] @ git+https://github.com/guillaumeboileaupro/LISA-TDI.git@c41a3017fb3b326a59f6aa9e122d6ea1b7efcaca
 gw-cosmology @ git+https://github.com/guillaumeboileaupro/GW-Cosmology.git@58bbe861251a74d7d65f0d8ec0d65da69d77aa4d
