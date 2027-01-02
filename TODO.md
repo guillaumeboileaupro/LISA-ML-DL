@@ -43,6 +43,12 @@ Current LML-05.1 / LML-05.2 evidence: the controlled phase-transition experiment
 
 - LML-02.1: Optical cross-link propagation and separate acceleration powers now support controlled correlated AET noise plus astrophysical and phase-transition injections. The benchmark measures noise CSD and parameter errors, PSD-valid reconstructions, marginal calibration and coupling transfer failure. LML-05.1 / LML-05.3 remain open for broader sources, calibrated reference artifacts and realistic detector physics.
 
+- Numerical fixtures with classical references, see [validation](docs/VALIDATION.md#learned-estimators-against-classical-references):
+  - LML-02.1: `noise_calibration`, learned noise intervals against maximum likelihood, with three shifts. Open: correlated noise with moving arms, qualified data.
+  - LML-03.1: `tdi_representation`, PCA, autoencoder and classifiers on A/E/T spectra against a likelihood ratio. Open: time-domain models, moving arms.
+  - LML-04.1: `source_detection`, one Galactic binary against the F-statistic. Open: compact binaries, overlapping sources, populations, full parameter inference.
+  - LML-06 / LML-06.1: `emri_learning`, an EMRI-like comb against a comb search, with isolated universes, unresolved sources and subtraction. Open: qualified waveforms and populations, overlapping signals.
+
 - Scientific qualification reopened: the existing synthetic experiments establish numerical behavior only. See [data qualification](docs/DATA_QUALIFICATION.md). No scientific training until independently qualified data are available.
 
 ## Observation and spectral qualification checkpoints

@@ -72,6 +72,8 @@ This also trains the existing ridge and neural-network models on the same split 
 | `correlated_background.mixture(shifted=)` | Nominal or shifted component CSDs |
 | `correlated_background.evaluate(seed, counts, averages, synthetic_fixture=True)` | Bounded least squares, ridge and neural network on full and diagonal features, with calibration and shift metrics |
 | `noise_learning.evaluate`, `sgwb_learning.evaluate`, `masked_spectra.evaluate` | Noise-level, background and masked-spectrum fixtures; same opt-in |
+| `noise_calibration.evaluate`, `tdi_representation.evaluate`, `source_detection.evaluate`, `emri_learning.evaluate` | Trained models against a classical reference, with reference checks ([validation](VALIDATION.md#learned-estimators-against-classical-references)); same opt-in |
+| `noise_calibration.maximum_likelihood`, `source_detection.maximize`, `emri_learning.comb_search` | The references alone; they train nothing and need no opt-in |
 | `gw_ml_dl.splits.SplitManifest` | Group-aware split; rejects a realization, catalogue or universe shared between partitions |
 
 Every `evaluate` function raises `ValueError` unless `synthetic_fixture=True` is given, and every command line requires `--synthetic-fixture`. There is no automatic fallback to synthetic data.
@@ -83,7 +85,7 @@ The evidence level is **numerical fixture**. All content is generated under GPL-
 | Open item | Consequence for notebooks |
 | --- | --- |
 | Data qualification gate | No LISA data challenge, Pathfinder or reference archive is qualified for training |
-| LML-06, LML-06.1, EMRI recovery | No EMRI component exists here. The EMRIs repository has no qualified waveform or population, so EMRI recovery cannot start |
+| LML-06, LML-06.1, EMRI recovery | `emri_learning` uses a comb of harmonics, not an EMRI waveform. The EMRIs repository has no qualified waveform or population, so EMRI recovery cannot start |
 | LML-05.4, physical background separation | Needs a broadband response and qualified binary and EMRI populations |
 | LML-02.1, LML-03.2, moving arms | The mixture uses equal static arms and an approximate response with a signal-free T channel |
 | LML-10, release | No model card or trained model is published; pin commits |

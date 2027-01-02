@@ -1,0 +1,289 @@
+{
+  "qualification": "numerical fixture",
+  "seed": 2026,
+  "counts": [
+    1024,
+    512,
+    512
+  ],
+  "cases": {
+    "test": {
+      "light_time_s": 8.3,
+      "averages": 64,
+      "log10_power_bounds": [
+        -0.5,
+        0.5
+      ]
+    },
+    "unseen_levels": {
+      "light_time_s": 8.3,
+      "averages": 64,
+      "log10_power_bounds": [
+        0.5,
+        1.0
+      ]
+    },
+    "unseen_averages": {
+      "light_time_s": 8.3,
+      "averages": 16,
+      "log10_power_bounds": [
+        -0.5,
+        0.5
+      ]
+    },
+    "unseen_light_time": {
+      "light_time_s": 9.1,
+      "averages": 64,
+      "log10_power_bounds": [
+        -0.5,
+        0.5
+      ]
+    }
+  },
+  "reference_checks": {
+    "test_mean_pull_standard_errors": {
+      "value": 0.5138427934666178,
+      "limit": 5.0,
+      "passed": true
+    },
+    "test_pull_scatter_standard_errors": {
+      "value": 2.2405921742250605,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_levels_mean_pull_standard_errors": {
+      "value": 0.6184429678908041,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_levels_pull_scatter_standard_errors": {
+      "value": 2.238179339830019,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_averages_mean_pull_standard_errors": {
+      "value": 1.0274632689367917,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_averages_pull_scatter_standard_errors": {
+      "value": 0.5032060686964357,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_light_time_mean_pull_standard_errors": {
+      "value": 2.530129418389884,
+      "limit": 5.0,
+      "passed": true
+    },
+    "unseen_light_time_pull_scatter_standard_errors": {
+      "value": 0.5459434381859865,
+      "limit": 5.0,
+      "passed": true
+    }
+  },
+  "methods": {
+    "maximum_likelihood": {
+      "cases": {
+        "test": {
+          "bias": {
+            "optical_log10_power": 3.2730859490269626e-05,
+            "acceleration_log10_power": -0.0002030595660866469
+          },
+          "rmse": {
+            "optical_log10_power": 0.009327877899673511,
+            "acceleration_log10_power": 0.009545642393857827
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.923828125,
+            "acceleration_log10_power": 0.890625
+          },
+          "psd_rmse_dex": 0.008822892968327141
+        },
+        "unseen_levels": {
+          "bias": {
+            "optical_log10_power": 8.22703349818803e-05,
+            "acceleration_log10_power": 0.00024011828133337792
+          },
+          "rmse": {
+            "optical_log10_power": 0.009912573548866535,
+            "acceleration_log10_power": 0.009923247208279876
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.888671875,
+            "acceleration_log10_power": 0.859375
+          },
+          "psd_rmse_dex": 0.009321077358676622
+        },
+        "unseen_averages": {
+          "bias": {
+            "optical_log10_power": 0.0003405026223164612,
+            "acceleration_log10_power": 0.000853995219816824
+          },
+          "rmse": {
+            "optical_log10_power": 0.019864666586159735,
+            "acceleration_log10_power": 0.01886193699551217
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.9140625,
+            "acceleration_log10_power": 0.87890625
+          },
+          "psd_rmse_dex": 0.018031480086075115
+        },
+        "unseen_light_time": {
+          "bias": {
+            "optical_log10_power": -0.0011637470979306297,
+            "acceleration_log10_power": 0.00015867608538416486
+          },
+          "rmse": {
+            "optical_log10_power": 0.010031330110069975,
+            "acceleration_log10_power": 0.009393853136393958
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.90625,
+            "acceleration_log10_power": 0.916015625
+          },
+          "psd_rmse_dex": 0.009096354444926206
+        }
+      }
+    },
+    "ridge": {
+      "convergence_warning": false,
+      "interval_half_width": {
+        "optical_log10_power": 0.01927562238382463,
+        "acceleration_log10_power": 0.01636241552631984
+      },
+      "cases": {
+        "test": {
+          "bias": {
+            "optical_log10_power": 0.00042366365328159154,
+            "acceleration_log10_power": -0.0007287223891724973
+          },
+          "rmse": {
+            "optical_log10_power": 0.01109236224196706,
+            "acceleration_log10_power": 0.010376164308893593
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.916015625,
+            "acceleration_log10_power": 0.888671875
+          },
+          "psd_rmse_dex": 0.01009733739902311
+        },
+        "unseen_levels": {
+          "bias": {
+            "optical_log10_power": -0.001096609358800122,
+            "acceleration_log10_power": -0.0039457649628586895
+          },
+          "rmse": {
+            "optical_log10_power": 0.01123285788801466,
+            "acceleration_log10_power": 0.011273397472246526
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.927734375,
+            "acceleration_log10_power": 0.841796875
+          },
+          "psd_rmse_dex": 0.010656487618879306
+        },
+        "unseen_averages": {
+          "bias": {
+            "optical_log10_power": -0.008274985027056217,
+            "acceleration_log10_power": -0.00913913514594144
+          },
+          "rmse": {
+            "optical_log10_power": 0.0243862465569203,
+            "acceleration_log10_power": 0.02293955430639103
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.57421875,
+            "acceleration_log10_power": 0.515625
+          },
+          "psd_rmse_dex": 0.022438121780612427
+        },
+        "unseen_light_time": {
+          "bias": {
+            "optical_log10_power": 0.10993227204781943,
+            "acceleration_log10_power": 0.09658249401683694
+          },
+          "rmse": {
+            "optical_log10_power": 0.1105670964395545,
+            "acceleration_log10_power": 0.09715476400744422
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.0,
+            "acceleration_log10_power": 0.0
+          },
+          "psd_rmse_dex": 0.10342998117499684
+        }
+      }
+    },
+    "mlp": {
+      "convergence_warning": true,
+      "interval_half_width": {
+        "optical_log10_power": 0.01817584406745487,
+        "acceleration_log10_power": 0.016782099113361815
+      },
+      "cases": {
+        "test": {
+          "bias": {
+            "optical_log10_power": 0.00031615744731209656,
+            "acceleration_log10_power": -0.0004922324054881126
+          },
+          "rmse": {
+            "optical_log10_power": 0.010443064991653258,
+            "acceleration_log10_power": 0.010173931586679355
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.921875,
+            "acceleration_log10_power": 0.892578125
+          },
+          "psd_rmse_dex": 0.00960668865454128
+        },
+        "unseen_levels": {
+          "bias": {
+            "optical_log10_power": -0.07379280093932797,
+            "acceleration_log10_power": -0.009242101239693708
+          },
+          "rmse": {
+            "optical_log10_power": 0.10235162252346784,
+            "acceleration_log10_power": 0.020471350697796858
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.30859375,
+            "acceleration_log10_power": 0.50390625
+          },
+          "psd_rmse_dex": 0.06858122244623613
+        },
+        "unseen_averages": {
+          "bias": {
+            "optical_log10_power": -0.008332143195888483,
+            "acceleration_log10_power": -0.009606652458111329
+          },
+          "rmse": {
+            "optical_log10_power": 0.022800002670294448,
+            "acceleration_log10_power": 0.022116403804437808
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.568359375,
+            "acceleration_log10_power": 0.533203125
+          },
+          "psd_rmse_dex": 0.021232186080917897
+        },
+        "unseen_light_time": {
+          "bias": {
+            "optical_log10_power": 0.11523032829463767,
+            "acceleration_log10_power": 0.10512641442912535
+          },
+          "rmse": {
+            "optical_log10_power": 0.11640952921288697,
+            "acceleration_log10_power": 0.10575080629055711
+          },
+          "coverage_90": {
+            "optical_log10_power": 0.0,
+            "acceleration_log10_power": 0.0
+          },
+          "psd_rmse_dex": 0.11049203355633642
+        }
+      }
+    }
+  }
+}
