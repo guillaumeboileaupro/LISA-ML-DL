@@ -1,0 +1,426 @@
+{
+  "qualification": "numerical fixture",
+  "seed": 2026,
+  "counts": [
+    1024,
+    2000,
+    1000
+  ],
+  "averages": 32,
+  "latent_dimension": 4,
+  "false_alarm_fraction": 0.01,
+  "log10_foreground_level_edges": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.5
+  ],
+  "training_light_times_s": [
+    8.0,
+    8.3,
+    8.6
+  ],
+  "shifted_light_times_s": [
+    7.5,
+    9.1
+  ],
+  "reference_checks": {
+    "AET_test_likelihood_ratio_false_alarm_standard_errors": {
+      "value": 0.476731294622796,
+      "limit": 5.0,
+      "passed": true
+    },
+    "AET_shift_likelihood_ratio_false_alarm_standard_errors": {
+      "value": 1.5891043154093205,
+      "limit": 5.0,
+      "passed": true
+    },
+    "AE_test_likelihood_ratio_false_alarm_standard_errors": {
+      "value": 0.7945521577046604,
+      "limit": 5.0,
+      "passed": true
+    },
+    "AE_shift_likelihood_ratio_false_alarm_standard_errors": {
+      "value": 0.476731294622796,
+      "limit": 5.0,
+      "passed": true
+    },
+    "t_only_supervised_gain_standard_errors": {
+      "value": 1.2302414078047543,
+      "limit": 5.0,
+      "passed": true
+    }
+  },
+  "channels": {
+    "AET": {
+      "measured": {
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.0777497185037395,
+          "shift_noise": 0.07773053925332617
+        }
+      },
+      "pca": {
+        "convergence_warning": false,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.020496525722758677,
+          "shift_noise": 0.022553649610984175
+        },
+        "test": {
+          "false_alarm_fraction": 0.0135,
+          "efficiency": [
+            0.0,
+            0.05063291139240506,
+            0.1144578313253012,
+            0.48863636363636365,
+            0.8753993610223643
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.014,
+          "efficiency": [
+            0.031446540880503145,
+            0.07100591715976332,
+            0.1978021978021978,
+            0.50625,
+            0.8727272727272727
+          ]
+        }
+      },
+      "autoencoder": {
+        "convergence_warning": true,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.019581324148136205,
+          "shift_noise": 0.025892944723499338
+        },
+        "test": {
+          "false_alarm_fraction": 0.0155,
+          "efficiency": [
+            0.026737967914438502,
+            0.17088607594936708,
+            0.3373493975903614,
+            0.8238636363636364,
+            0.9744408945686901
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.036,
+          "efficiency": [
+            0.06918238993710692,
+            0.17751479289940827,
+            0.6043956043956044,
+            0.825,
+            0.996969696969697
+          ]
+        }
+      },
+      "logistic": {
+        "convergence_warning": false,
+        "test": {
+          "false_alarm_fraction": 0.0095,
+          "efficiency": [
+            0.0962566844919786,
+            0.4240506329113924,
+            0.7831325301204819,
+            0.9886363636363636,
+            1.0
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0445,
+          "efficiency": [
+            0.2389937106918239,
+            0.44970414201183434,
+            0.8021978021978022,
+            0.96875,
+            0.9939393939393939
+          ]
+        }
+      },
+      "mlp": {
+        "convergence_warning": true,
+        "test": {
+          "false_alarm_fraction": 0.0055,
+          "efficiency": [
+            0.22459893048128343,
+            0.4810126582278481,
+            0.7831325301204819,
+            0.9943181818181818,
+            1.0
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.026,
+          "efficiency": [
+            0.2641509433962264,
+            0.5798816568047337,
+            0.8791208791208791,
+            0.9875,
+            1.0
+          ]
+        }
+      },
+      "likelihood_ratio": {
+        "test": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.40106951871657753,
+            0.6329113924050633,
+            0.9096385542168675,
+            1.0,
+            1.0
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.005,
+          "efficiency": [
+            0.4025157232704403,
+            0.6745562130177515,
+            0.9285714285714286,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "AE": {
+      "measured": {
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.07768566909981588,
+          "shift_noise": 0.07775991931065387
+        }
+      },
+      "pca": {
+        "convergence_warning": false,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.02407474357595054,
+          "shift_noise": 0.024670506755561934
+        },
+        "test": {
+          "false_alarm_fraction": 0.01,
+          "efficiency": [
+            0.0053475935828877,
+            0.03164556962025317,
+            0.06626506024096386,
+            0.32954545454545453,
+            0.7412140575079872
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.012578616352201259,
+            0.047337278106508875,
+            0.12637362637362637,
+            0.3375,
+            0.7333333333333333
+          ]
+        }
+      },
+      "autoencoder": {
+        "convergence_warning": true,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.024189618452698552,
+          "shift_noise": 0.025165686941705078
+        },
+        "test": {
+          "false_alarm_fraction": 0.01,
+          "efficiency": [
+            0.0053475935828877,
+            0.03164556962025317,
+            0.0783132530120482,
+            0.375,
+            0.8722044728434505
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.009,
+          "efficiency": [
+            0.0,
+            0.047337278106508875,
+            0.14835164835164835,
+            0.4125,
+            0.8515151515151516
+          ]
+        }
+      },
+      "logistic": {
+        "convergence_warning": false,
+        "test": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.06417112299465241,
+            0.24050632911392406,
+            0.5421686746987951,
+            0.9318181818181818,
+            0.9936102236421726
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.050314465408805034,
+            0.24260355029585798,
+            0.6703296703296703,
+            0.93125,
+            1.0
+          ]
+        }
+      },
+      "mlp": {
+        "convergence_warning": true,
+        "test": {
+          "false_alarm_fraction": 0.0095,
+          "efficiency": [
+            0.2727272727272727,
+            0.44936708860759494,
+            0.8012048192771084,
+            0.9772727272727273,
+            0.9968051118210862
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.011,
+          "efficiency": [
+            0.25157232704402516,
+            0.514792899408284,
+            0.8351648351648352,
+            0.96875,
+            1.0
+          ]
+        }
+      },
+      "likelihood_ratio": {
+        "test": {
+          "false_alarm_fraction": 0.0075,
+          "efficiency": [
+            0.3422459893048128,
+            0.569620253164557,
+            0.8795180722891566,
+            0.9886363636363636,
+            1.0
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.32075471698113206,
+            0.6449704142011834,
+            0.9120879120879121,
+            0.9875,
+            1.0
+          ]
+        }
+      }
+    },
+    "T": {
+      "measured": {
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.07787765928210748,
+          "shift_noise": 0.0776717457988414
+        }
+      },
+      "pca": {
+        "convergence_warning": false,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.03333463829134539,
+          "shift_noise": 0.03374735730196248
+        },
+        "test": {
+          "false_alarm_fraction": 0.0095,
+          "efficiency": [
+            0.0053475935828877,
+            0.012658227848101266,
+            0.006024096385542169,
+            0.011363636363636364,
+            0.01597444089456869
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0115,
+          "efficiency": [
+            0.031446540880503145,
+            0.029585798816568046,
+            0.0,
+            0.0125,
+            0.01818181818181818
+          ]
+        }
+      },
+      "autoencoder": {
+        "convergence_warning": false,
+        "reconstruction_rmse_dex": {
+          "test_noise": 0.033118575643737234,
+          "shift_noise": 0.0341077501524471
+        },
+        "test": {
+          "false_alarm_fraction": 0.0085,
+          "efficiency": [
+            0.0053475935828877,
+            0.012658227848101266,
+            0.006024096385542169,
+            0.011363636363636364,
+            0.01597444089456869
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.013,
+          "efficiency": [
+            0.031446540880503145,
+            0.023668639053254437,
+            0.005494505494505495,
+            0.0125,
+            0.01818181818181818
+          ]
+        }
+      },
+      "logistic": {
+        "convergence_warning": false,
+        "test": {
+          "false_alarm_fraction": 0.013,
+          "efficiency": [
+            0.016042780748663103,
+            0.006329113924050633,
+            0.006024096385542169,
+            0.0,
+            0.019169329073482427
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.0105,
+          "efficiency": [
+            0.006289308176100629,
+            0.0,
+            0.0,
+            0.0125,
+            0.015151515151515152
+          ]
+        }
+      },
+      "mlp": {
+        "convergence_warning": true,
+        "test": {
+          "false_alarm_fraction": 0.0095,
+          "efficiency": [
+            0.0053475935828877,
+            0.0,
+            0.0,
+            0.011363636363636364,
+            0.009584664536741214
+          ]
+        },
+        "shift": {
+          "false_alarm_fraction": 0.011,
+          "efficiency": [
+            0.012578616352201259,
+            0.01775147928994083,
+            0.02197802197802198,
+            0.025,
+            0.012121212121212121
+          ]
+        }
+      }
+    }
+  }
+}

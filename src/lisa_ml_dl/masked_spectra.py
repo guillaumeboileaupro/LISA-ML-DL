@@ -68,18 +68,22 @@ def decode_psd(components: np.ndarray, parameters: np.ndarray) -> np.ndarray:
 
 
 def simulate(count: int, stream: np.random.SeedSequence, delays_s: tuple[float, ...],
-             averages: int | tuple[int, ...]) -> SpectrumDraws:
-    """Known constant light travel time per realization; independent Gamma PSD draws."""
+             averages: int | tuple[int, ...], bounds: tuple[float, float] = (-0.5, 0.5)) -> SpectrumDraws:
+    """Known constant light travel time per realization; independent Gamma PSD draws.
+
+    Bounds are the limits of both uniform log10 power multipliers.
+    """
     average_options = (averages,) if type(averages) is int else averages
     if (type(count) is not int or count < 1 or not isinstance(average_options, tuple)
             or not average_options or any(type(a) is not int or a < 1 for a in average_options)
+            or not np.isfinite(bounds).all() or not bounds[0] < bounds[1]
             or not delays_s or any(not np.isfinite(t) or t <= 0 for t in delays_s)):
         raise ValueError("invalid count, average count or light time")
     rng = np.random.default_rng(stream)
     templates = np.stack([noise_components(t) for t in delays_s])
     indices = rng.integers(len(delays_s), size=count)
     components = templates[indices]
-    parameters = rng.uniform(-0.5, 0.5, (count, 2))
+    parameters = rng.uniform(*bounds, (count, 2))
     latent = decode_psd(components, parameters)
     counts = rng.choice(average_options, size=count)
     shape = counts[:, None, None]

@@ -139,3 +139,71 @@ Full-feature condition number is 620.84 (rank 5), indicating poor separation of 
 Reproduction: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m lisa_ml_dl.correlated_background --synthetic-fixture --seed 2026`. Observed end-to-end subprocess wall time 6.643 s and peak RSS 158300 KiB on Linux x86_64, AMD EPYC 9V74, nine visible logical CPUs, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, single-thread numerical libraries. Includes imports, simulation, model training and scoring; no isolated training speed or GPU claim.
 
 The fixed-shape comparison is numerical evidence only; the scientific checkpoint remains open. Broader SGWB component populations, nuisance parameters, independently calibrated reference posteriors, Pathfinder data, moving-arm delays and time-domain models remain open.
+
+## Learned estimators against classical references
+
+Four opt-in experiments compare trained models with a classical method whose behaviour is known. Each one trains, calibrates and tests on independent realizations. Detection thresholds are set on separate noise, for 1 % of false alarms. Network penalties are chosen by cross-validation inside the training data. The `reference_checks` of each result have limits set in advance (5 standard errors, or the tolerance shown); the scores of trained models have none.
+
+All reference checks pass with seeds 2026, 1 and 2. Values below are for seed 2026; statements in the text hold for the three seeds. Full results: [noise](results/noise_calibration_seed2026.json), [TDI](results/tdi_representation_seed2026.json), [binary](results/source_detection_seed2026.json), [EMRI](results/emri_learning_seed2026.json).
+
+### Noise levels and their intervals (LML-02.1)
+
+`lisa_ml_dl.noise_calibration`, 10 s. Two noise levels from averaged A/E/T periodograms. The reference is maximum likelihood with Fisher errors. RMSE of log10 PSD, and the lower coverage of the two 90 % intervals:
+
+| Case | Maximum likelihood | Ridge | Network |
+| --- | --- | --- | --- |
+| Same conditions as training | 0.009, 89 % | 0.010, 89 % | 0.010, 89 % |
+| Noise levels above the training range | 0.009, 86 % | 0.011, 84 % | 0.069, 31 % |
+| 16 averages instead of 64 | 0.018, 88 % | 0.022, 52 % | 0.021, 53 % |
+| Light time 9.1 s instead of 8.3 s | 0.009, 91 % | 0.103, 0 % | 0.111, 0 % |
+
+Learned intervals are right only in the training conditions. The likelihood is told the light time and the number of averages; the trained models are not.
+
+### TDI spectra and signal discrimination (LML-03.1)
+
+`lisa_ml_dl.tdi_representation`, 60 s. PCA and an autoencoder, each with 4 latent values, are trained on noise only. The signal is the foreground of the 2021 study with the T channel assumed signal-free. At its published level it is at most 1 % of the noise power and cannot be seen with 32 averages, so it is amplified 10 to 300 times.
+
+| A, E and T together | Detected, by log10 amplification 1–1.25, 1.25–1.5, 1.5–1.75, 1.75–2, 2–2.5 | False alarms with unseen light times |
+| --- | --- | --- |
+| Likelihood ratio, known shapes | 40, 63, 91, 100, 100 % | 0.5 % |
+| Supervised network | 23, 48, 78, 99, 100 % | 2.6 % |
+| Logistic regression | 10, 42, 78, 99, 100 % | 4.5 % |
+| Autoencoder residual | 3, 17, 34, 82, 97 % | 3.6 % |
+| PCA residual | 0, 5, 11, 49, 88 % | 1.4 % |
+
+- Both representations reduce the error of the noise spectrum from 0.078 to 0.020 dex. With unseen light times the autoencoder is worse (0.026) than PCA (0.023).
+- T alone detects nothing, as it must here. Its use is to fix the noise.
+- Only spectra are used. Time-domain models and moving arms remain open.
+
+### One Galactic binary (LML-04.1)
+
+`lisa_ml_dl.source_detection`, 70 s. One signal of constant frequency in 32 Fourier bins of A and E. The reference is the F-statistic; its frequency errors agree with the Cramér-Rao limit above SNR 9. Frequencies are in units of 1/T.
+
+| SNR | 3–5 | 5–7 | 7–9 | 9–12 | 12–15 |
+| --- | --- | --- | --- | --- | --- |
+| Detected, F-statistic | 44 % | 92 % | 100 % | 100 % | 100 % |
+| Detected, network on bin powers | 17 % | 50 % | 82 % | 96 % | 100 % |
+| Detected, logistic regression | 8 % | 19 % | 33 % | 50 % | 67 % |
+| Median frequency error, F-statistic | 0.13 | 0.072 | 0.047 | 0.036 | 0.028 |
+| Median frequency error, network | 2.9 | 1.6 | 0.92 | 0.74 | 0.72 |
+| Coverage of one 90 % interval, F-statistic | 56 % | 87 % | 97 % | 100 % | 100 % |
+
+An interval calibrated over all SNRs has 89 % coverage on average but only 56 % for the weakest signals. Intervals must depend on SNR.
+
+### One EMRI-like signal (LML-06, LML-06.1)
+
+`lisa_ml_dl.emri_learning`, 3 min and 1.4 GB. The signal is a comb of 8 harmonics with the powers of an eccentric Newtonian orbit (Peters and Mathews 1963) and periapsis precession. **It is not an EMRI waveform**: no inspiral, spin or detector response. The reference searches orbital frequency, precession and four harmonic patterns. Splits are by universe, each with its own eccentricities and confusion sources.
+
+| SNR | 4–6 | 6–8 | 8–11 | 11–15 | 15–20 |
+| --- | --- | --- | --- | --- | --- |
+| Detected, comb search | 41 % | 82 % | 100 % | 100 % | 100 % |
+| Detected, network on comb outputs | 40 % | 87 % | 100 % | 100 % | 100 % |
+| Detected, network on the spectrum | 4 % | 9 % | 17 % | 44 % | 66 % |
+| Resolved (orbital frequency within 0.1/T) | 21 % | 45 % | 52 % | 72 % | 82 % |
+| Signal power left after subtraction, resolved signals | 73 % | 33 % | 20 % | 10 % | 6 % |
+
+- **Detected is not resolved.** At low eccentricity one harmonic dominates, and only a combination of orbital frequency and precession can be measured.
+- **Unresolved sources raise false alarms.** With 60 weak combs, 7 to 13 % of the observations without a target exceed the 1 % threshold, for every method, although the noise level is measured in each of them.
+- **Eccentricity does not transfer.** A forest trained at 0.1–0.4 has 91 % coverage there and below 10 % at 0.5–0.7. The least-squares pattern fit keeps 89 to 92 %.
+
+Limits of the four experiments: invented amplitudes, stationary Gaussian noise, one signal at a time and no qualified LISA data. They support no statement about the performance of LISA.
